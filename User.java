@@ -24,7 +24,6 @@ public abstract class User {
     public void setUsername(String username) { this.username = username; }
     public void setPassword(String password) { this.password = password; }
     public void setRole(String role) { this.role = role; }
-    public void setActive(boolean active) { this.isActive = active; }
 
     public abstract void displayDashboard();
 }
@@ -95,7 +94,13 @@ class Auction {//Lớp phiên đấu giá
     }
 
     String getAuctionId() { return auctionId; }
-
+    Item getItem() { return item; }
+    Seller getSeller() { return seller; }
+    double getCurrentPrice() { return currentPrice; }
+    Bidder getHightestBidder() { return highestBidder; }
+    LocalDateTime getEndTime () { return endTime;}
+    String getStatus() { return status; }
+    
     // Phương thức để Admin gọi khi cần hủy
     public void setStatus(String status) {
         this.status = status;
