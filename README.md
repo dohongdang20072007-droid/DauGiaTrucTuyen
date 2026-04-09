@@ -1,57 +1,99 @@
 Dau gia truc tuyen
 ```
-AuctionWebProject/
+AuctionSystem/
 │
 ├── 00-Planning/
-│     ├── flow.txt   # sơ đồ luồng đấu giá
-│     ├── class-design.txt # các class User, Item, Auction...
-│     ├── api-design.txt    # danh sách API (GET/POST)
-│     └── sequence-diagram.png
+│ ├── flow.txt
+│ ├── class-design.txt
+│ ├── api-design.txt
+│ └── sequence-diagram.png
 │
 ├── 01-Backend/
-│     └── src/main/java/com/yourteam/auction/
+│ └── src/main/java/com/auction/
 │
-│           ├── controller/
-│           │     ├── AuctionController.java
-│           │     ├── UserController.java
-│           │     └── ItemController.java
+│ ├── controller/
+│ │ ├── AuctionController.java
+│ │ ├── UserController.java
+│ │ └── ItemController.java
 │
-│           ├── service/
-│           │     ├── AuctionService.java
-│           │     ├── BidService.java
-│           │     └── UserService.java
+│ ├── service/
+│ │ ├── AuctionService.java
+│ │ ├── BidService.java
+│ │ └── UserService.java
 │
-│           ├── repository/
-│           │     ├── AuctionRepository.java
-│           │     ├── UserRepository.java
-│           │     └── ItemRepository.java
+│ ├── core/ 
+│ │ ├── AuctionManager.java
+│ │ ├── AuctionEngine.java
+│ │ └── BidProcessor.java
 │
-│           ├── model/
-│           │     ├── Auction.java
-│           │     ├── Item.java
-│           │     ├── BidTransaction.java
-│           │     ├── User.java
-│           │     └── AuctionStatus.java
+│ ├── model/
+│ │ ├── user/
+│ │ │ ├── User.java
+│ │ │ ├── Bidder.java
+│ │ │ ├── Seller.java
+│ │ │ └── Admin.java
+│ │ │
+│ │ ├── item/
+│ │ │ ├── Item.java
+│ │ │ ├── Electronics.java
+│ │ │ ├── Art.java
+│ │ │ └── Vehicle.java
+│ │ │
+│ │ ├── Auction.java
+│ │ ├── BidTransaction.java
+│ │ └── AuctionStatus.java
 │
-│           ├── dto/                   
-│           │     ├── BidRequest.java
-│           │     └── AuctionResponse.java
+│ ├── repository/
+│ │ ├── AuctionRepository.java
+│ │ ├── UserRepository.java
+│ │ └── ItemRepository.java
 │
-│           ├── exception/
-│           │     └── GlobalExceptionHandler.java
+│ ├── dto/
+│ │ ├── BidRequest.java
+│ │ └── AuctionResponse.java
 │
-│           ├── config/
-│           │     └── WebSocketConfig.java
+│ ├── websocket/
+│ │ ├── AuctionWebSocketHandler.java
+│ │ └── BidEventPublisher.java
 │
-│           └── AuctionApplication.java
+│ ├── exception/
+│ │ └── GlobalExceptionHandler.java
 │
-├── 02-Frontend/
-│     ├── index.html       # danh sách sản phẩm
-│     ├── item.html       # chi tiết sản phẩm
-│     ├── bid.html        # màn hình đấu giá
-│     ├── script.js         # fetch API, xử lý button click
-│     └── style.css
+│ ├── config/
+│ │ └── WebSocketConfig.java
 │
+│ └── AuctionApplication.java
+│
+├── 02-Client/
+│ └── src/main/java/com/auction/client/
+│
+│ ├── controller/
+│ │ ├── LoginController.java
+│ │ ├── RegisterController.java
+│ │ ├── AuctionListController.java
+│ │ ├── AuctionDetailController.java
+│ │ ├── BiddingController.java
+│ │ └── SellerController.java
+│
+│ ├── view/
+│ │ ├── login.fxml
+│ │ ├── register.fxml
+│ │ ├── auction-list.fxml
+│ │ ├── auction-detail.fxml
+│ │ ├── bidding.fxml
+│ │ └── seller-dashboard.fxml
+│
+│ ├── api/
+│ │ └── ApiClient.java
+│
+│ ├── socket/
+│ │ └── SocketClient.java
+│
+│ ├── model//thêm cho clean
+│ │ ├── AuctionModel.java
+│ │ └── UserModel.java
+│
+│ └── MainApp.java
 ├── 03-Integration/
 │     └── test-flow.txt    # test toàn bộ flow
 │
