@@ -71,7 +71,7 @@ auction-system/
 │   │   │   └── BidController.java  
 │   │   │       // API đặt giá
 │   │   │
-│   │   ├── service/ ⭐              
+│   │   ├── service/              
 │   │   │   ├── UserService.java    
 │   │   │   │   // Logic user
 │   │   │   │
@@ -79,7 +79,7 @@ auction-system/
 │   │   │   │   // Logic quản lý auction
 │   │   │   │
 │   │   │   ├── BiddingService.java 
-│   │   │   │   // ⭐ CORE: xử lý đặt giá, validate, update
+│   │   │   │   //  CORE: xử lý đặt giá, validate, update
 │   │   │   │
 │   │   │   └── AutoBidService.java 
 │   │   │       // Logic auto-bidding
