@@ -1,108 +1,210 @@
 Dau gia truc tuyen
 ```
-AuctionSystem/
+auction-system/
 │
-├── 00-Planning/
-│ ├── flow.txt
-│ ├── class-design.txt
-│ ├── api-design.txt
-│ └── sequence-diagram.png
+├── client/                          
+│   ├── src/main/java/
+│   │   ├── app/
+│   │   │   └── MainApp.java         
+│   │   │       // Entry point của ứng dụng JavaFX
+│   │   │
+│   │   ├── controller/              
+│   │   │   ├── LoginController.java 
+│   │   │   │   // Xử lý đăng nhập, gọi API server
+│   │   │   │
+│   │   │   ├── AuctionController.java 
+│   │   │   │   // Hiển thị danh sách auction
+│   │   │   │
+│   │   │   ├── BidController.java   
+│   │   │   │   // Xử lý hành động đặt giá
+│   │   │   │
+│   │   │   └── SellerController.java 
+│   │   │       // Quản lý sản phẩm của seller
+│   │   │
+│   │   ├── model/                   
+│   │   │   ├── UserModel.java       
+│   │   │   │   // Lưu thông tin user ở client
+│   │   │   │
+│   │   │   ├── AuctionModel.java    
+│   │   │   │   // Dữ liệu auction để hiển thị UI
+│   │   │   │
+│   │   │   └── BidModel.java        
+│   │   │       // Dữ liệu bid
+│   │   │
+│   │   ├── service/                 
+│   │   │   ├── ApiClient.java       
+│   │   │   │   // Gửi request REST tới server
+│   │   │   │
+│   │   │   └── WebSocketClient.java 
+│   │   │       // Nhận dữ liệu realtime (bid update)
+│   │   │
+│   │   └── util/
+│   │       └── JsonUtil.java        
+│   │           // Convert JSON ↔ Object
+│   │
+│   └── src/main/resources/
+│       ├── fxml/                    
+│       │   ├── login.fxml          
+│       │   │   // UI màn hình login
+│       │   ├── auction.fxml        
+│       │   │   // UI danh sách đấu giá
+│       │   └── bidding.fxml        
+│       │       // UI đấu giá realtime
+│       │
+│       └── css/
+│           └── style.css           
+│               // Style giao diện
 │
-├── 01-Backend/
-│ └── src/main/java/com/auction/
+├── server/                          
+│   ├── src/main/java/
+│   │   ├── config/                 
+│   │   │   └── DatabaseConfig.java 
+│   │   │       // Cấu hình kết nối database
+│   │   │
+│   │   ├── controller/              
+│   │   │   ├── UserController.java 
+│   │   │   │   // API user (login/register)
+│   │   │   │
+│   │   │   ├── AuctionController.java 
+│   │   │   │   // API quản lý auction
+│   │   │   │
+│   │   │   └── BidController.java  
+│   │   │       // API đặt giá
+│   │   │
+│   │   ├── service/ ⭐              
+│   │   │   ├── UserService.java    
+│   │   │   │   // Logic user
+│   │   │   │
+│   │   │   ├── AuctionService.java 
+│   │   │   │   // Logic quản lý auction
+│   │   │   │
+│   │   │   ├── BiddingService.java 
+│   │   │   │   // ⭐ CORE: xử lý đặt giá, validate, update
+│   │   │   │
+│   │   │   └── AutoBidService.java 
+│   │   │       // Logic auto-bidding
+│   │   │
+│   │   ├── model/                   
+│   │   │   ├── base/
+│   │   │   │   └── Entity.java     
+│   │   │   │       // Class cha (id chung)
+│   │   │   │
+│   │   │   ├── user/
+│   │   │   │   ├── User.java       
+│   │   │   │   │   // Abstract user
+│   │   │   │   ├── Bidder.java     
+│   │   │   │   │   // Người đấu giá
+│   │   │   │   ├── Seller.java     
+│   │   │   │   │   // Người bán
+│   │   │   │   └── Admin.java      
+│   │   │   │       // Quản trị
+│   │   │   │
+│   │   │   ├── item/
+│   │   │   │   ├── Item.java       
+│   │   │   │   │   // Abstract item
+│   │   │   │   ├── Electronics.java 
+│   │   │   │   ├── Art.java        
+│   │   │   │   └── Vehicle.java    
+│   │   │   │       // Các loại sản phẩm
+│   │   │   │
+│   │   │   ├── auction/
+│   │   │   │   ├── Auction.java    
+│   │   │   │   │   // Phiên đấu giá
+│   │   │   │   ├── AuctionStatus.java 
+│   │   │   │   │   // OPEN, RUNNING,...
+│   │   │   │   └── AuctionManager.java 
+│   │   │   │       // Singleton quản lý toàn hệ thống
+│   │   │   │
+│   │   │   └── bid/
+│   │   │       ├── BidTransaction.java 
+│   │   │       │   // Lưu từng lần bid
+│   │   │       └── AutoBid.java    
+│   │   │           // Thông tin auto bid
+│   │   │
+│   │   ├── repository/              
+│   │   │   ├── UserRepository.java 
+│   │   │   │   // CRUD user
+│   │   │   ├── AuctionRepository.java 
+│   │   │   │   // CRUD auction
+│   │   │   └── BidRepository.java  
+│   │   │       // CRUD bid
+│   │   │
+│   │   ├── observer/                
+│   │   │   ├── Observer.java       
+│   │   │   │   // Interface observer
+│   │   │   ├── Subject.java        
+│   │   │   │   // Interface subject
+│   │   │   └── AuctionNotifier.java 
+│   │   │       // Notify client khi có bid mới
+│   │   │
+│   │   ├── concurrency/             
+│   │   │   ├── AuctionLock.java    
+│   │   │   │   // Lock từng auction (tránh race condition)
+│   │   │   └── BidExecutor.java    
+│   │   │       // Xử lý đa luồng
+│   │   │
+│   │   ├── exception/               
+│   │   │   ├── InvalidBidException.java 
+│   │   │   │   // Giá không hợp lệ
+│   │   │   ├── AuctionClosedException.java 
+│   │   │   │   // Auction đã đóng
+│   │   │   └── UserNotFoundException.java 
+│   │   │       // Không tìm thấy user
+│   │   │
+│   │   ├── util/
+│   │   │   ├── TimeUtil.java       
+│   │   │   │   // Xử lý thời gian
+│   │   │   └── JsonUtil.java       
+│   │   │       // JSON helper
+│   │   │
+│   │   └── MainServer.java         
+│   │       // Entry point server
+│   │
+│   └── src/main/resources/
+│       └── application.properties  
+│           // Config hệ thống
 │
-│ ├── controller/
-│ │ ├── AuctionController.java
-│ │ ├── UserController.java
-│ │ └── ItemController.java
+├── shared/                          
+│   ├── dto/
+│   │   ├── UserDTO.java            
+│   │   │   // Data transfer user
+│   │   ├── AuctionDTO.java         
+│   │   │   // Data transfer auction
+│   │   └── BidDTO.java             
+│   │       // Data transfer bid
+│   │
+│   └── enums/
+│       ├── Role.java               
+│       │   // BIDDER, SELLER, ADMIN
+│       └── AuctionStatus.java      
+│           // trạng thái auction
 │
-│ ├── service/
-│ │ ├── AuctionService.java
-│ │ ├── BidService.java
-│ │ └── UserService.java
+├── database/
+│   ├── schema.sql                  
+│   │   // Tạo bảng database
+│   └── seed.sql                    
+│       // Dữ liệu mẫu
 │
-│ ├── core/ 
-│ │ ├── AuctionManager.java
-│ │ ├── AuctionEngine.java
-│ │ └── BidProcessor.java
+├── tests/
+│   ├── unit/
+│   │   ├── AuctionServiceTest.java 
+│   │   │   // Test logic auction
+│   │   └── BiddingServiceTest.java 
+│   │       // Test logic đấu giá
+│   │
+│   └── integration/
+│       └── ApiTest.java            
+│           // Test API
 │
-│ ├── model/
-│ │ ├── user/
-│ │ │ ├── User.java
-│ │ │ ├── Bidder.java
-│ │ │ ├── Seller.java
-│ │ │ └── Admin.java
-│ │ │
-│ │ ├── item/
-│ │ │ ├── Item.java
-│ │ │ ├── Electronics.java
-│ │ │ ├── Art.java
-│ │ │ └── Vehicle.java
-│ │ │
-│ │ ├── Auction.java
-│ │ ├── BidTransaction.java
-│ │ └── AuctionStatus.java
+├── .github/
+│   └── workflows/
+│       └── ci.yml                  
+│           // CI/CD: auto test khi push
 │
-│ ├── repository/
-│ │ ├── AuctionRepository.java
-│ │ ├── UserRepository.java
-│ │ └── ItemRepository.java
+├── pom.xml / build.gradle          
+│   // Quản lý dependency
 │
-│ ├── dto/
-│ │ ├── BidRequest.java
-│ │ └── AuctionResponse.java
-│
-│ ├── websocket/
-│ │ ├── AuctionWebSocketHandler.java
-│ │ └── BidEventPublisher.java
-│
-│ ├── exception/
-│ │ └── GlobalExceptionHandler.java
-│
-│ ├── config/
-│ │ └── WebSocketConfig.java
-│
-│ └── AuctionApplication.java
-│
-├── 02-Client/
-│ └── src/main/java/com/auction/client/
-│
-│ ├── controller/
-│ │ ├── LoginController.java
-│ │ ├── RegisterController.java
-│ │ ├── AuctionListController.java
-│ │ ├── AuctionDetailController.java
-│ │ ├── BiddingController.java
-│ │ └── SellerController.java
-│
-│ ├── view/
-│ │ ├── login.fxml
-│ │ ├── register.fxml
-│ │ ├── auction-list.fxml
-│ │ ├── auction-detail.fxml
-│ │ ├── bidding.fxml
-│ │ └── seller-dashboard.fxml
-│
-│ ├── api/
-│ │ └── ApiClient.java
-│
-│ ├── socket/
-│ │ └── SocketClient.java
-│
-│ ├── model//thêm cho clean
-│ │ ├── AuctionModel.java
-│ │ └── UserModel.java
-│
-│ └── MainApp.java
-├── 03-Integration/
-│     └── test-flow.txt    # test toàn bộ flow
-│
-├── 04-Testing/
-│     ├── test-case.txt       # test trường hợp bid hợp lệ, bid quá thấp...
-│     └── bug-list.txt
-│
-└── 05-Docs/
-      ├── README.md
-      └── report.docx
+└── README.md                       
+    // Hướng dẫn chạy project
 
 ```
