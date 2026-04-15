@@ -202,9 +202,7 @@ auction-system/
 │           // CI/CD: auto test khi push
 │
 ├── pom.xml / build.gradle          
-│   // Quản lý dependency
-│
-└── README.md                       
-    // Hướng dẫn chạy project
+  // Quản lý dependency
+
 
 ```
