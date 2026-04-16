@@ -24,7 +24,7 @@ public abstract class User {
         public void activate() {
            this.isActive = true;
         }  
-        public void deaactivate() {
+        public void deactivate() {
            this.isActive = false;
         }
 
