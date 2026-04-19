@@ -25,7 +25,7 @@ public class Auction {
 
     public synchronized boolean placeBid(Bidder bidder, double bidAmount) {//Hàm đặt giá, cần synchronized để giải quyết các khách hàng đấu giá cùng thời điểm
         if (!isOpen()) {
-            System.out.println("Loi: Phien dau gia da dong hoac chua bat dau.")
+            System.out.println("Loi: Phien dau gia da dong hoac chua bat dau.");
             return false;
         }
         if (bidAmount > this.currentPrice) {
