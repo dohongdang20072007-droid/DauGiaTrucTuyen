@@ -1,32 +1,52 @@
 package service;
 
 import auction.Auction;
-
 import java.util.*;
 
 public class AuctionService {
 
-    private final Map<String, Auction> auctionRepo = new HashMap<>();
+    // Nơi lưu tất cả phiên đấu giá (id → Auction)
+    private Map<String, Auction> auctions = new HashMap<>();
 
-    public void createAuction(Auction auction) {
-        auctionRepo.put(auction.getAuctionId(), auction);
+    // 1. Tạo phiên đấu giá
+    public void create(Auction auction) {
+        auctions.put(auction.getAuctionId(), auction);
+        System.out.println("Đã tạo auction: " + auction.getAuctionId());
     }
 
-    public Auction getAuction(String id) {
-        return auctionRepo.get(id);
+    // 2. Lấy 1 phiên đấu giá theo id
+    public Auction get(String id) {
+        return auctions.get(id);
     }
 
+    // 3. Xem tất cả phiên đấu giá
     public List<Auction> getAll() {
-        return new ArrayList<>(auctionRepo.values());
+        return new ArrayList<>(auctions.values());
     }
 
-    public void startAuction(String id) {
-        Auction a = auctionRepo.get(id);
-        if (a != null) a.start();
+    // 4. Mở đấu giá
+    public void start(String id) {
+        Auction a = auctions.get(id);
+
+        if (a == null) {
+            System.out.println("Không tìm thấy auction");
+            return;
+        }
+
+        a.start();
+        System.out.println("Auction đã bắt đầu");
     }
 
-    public void closeAuction(String id) {
-        Auction a = auctionRepo.get(id);
-        if (a != null) a.close();
+    // 5. Đóng đấu giá
+    public void close(String id) {
+        Auction a = auctions.get(id);
+
+        if (a == null) {
+            System.out.println("Không tìm thấy auction");
+            return;
+        }
+
+        a.close();
+        System.out.println("Auction đã kết thúc");
     }
 }
