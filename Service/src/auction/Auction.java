@@ -1,6 +1,6 @@
 package auction;
 
-import user.Bidder; //
+import user.Bidder; // 
 import java.time.LocalDateTime;
 
 public class Auction {
@@ -41,7 +41,7 @@ public class Auction {
     }
 
     public void start() { this.status = AuctionStatus.RUNNING; }
-
+    
     public void close() { this.status = AuctionStatus.FINISHED; }
 
     public double getCurrentPrice() { return currentPrice; }
