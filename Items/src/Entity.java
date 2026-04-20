@@ -1,5 +1,3 @@
-package com.yourteam.auction.model.item;
-
 /**
  * Lớp cha chung cho tất cả object trong hệ thống
  * Chứa id duy nhất

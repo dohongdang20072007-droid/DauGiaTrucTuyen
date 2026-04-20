@@ -1,5 +1,3 @@
-package com.yourteam.auction.model.item;
-
 import java.time.LocalDateTime;
 
 /**

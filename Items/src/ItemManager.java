@@ -1,5 +1,3 @@
-package com.yourteam.auction.manager;
-
 import com.yourteam.auction.model.item.Item;
 import java.util.HashMap;
 import java.util.Map;
