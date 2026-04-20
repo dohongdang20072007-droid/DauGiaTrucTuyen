@@ -5,6 +5,7 @@ public abstract class User {
         private String username;
         private String passwordHash;
         private boolean isActive = true;
+        private Role role;
 
         public User(String id, String username, String passwordHash, Role role) {
             this.id = id;
