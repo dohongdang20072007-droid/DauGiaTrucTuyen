@@ -1,43 +1,24 @@
 package bid;
-import user.User;
+
+import user.Bidder;
 import auction.Auction;
 import java.time.LocalDateTime;
-public class BidTransaction{
-    private User bidder; // lưu người đặt
-    private Auction auction; // thuộc phiên nào
-    private double amount; // đặt bao nhiêu
-    private LocalDateTime timestamp = LocalDateTime.now(); // thời gian đặt
-    public BidTransaction (User bidder, Auction auction, double amount){
+
+public class BidTransaction extends Entity {
+    private final Bidder bidder; // người đặt
+    private final Auction auction; // thuộc phiên nào
+    private final double amount; // tiền cược
+    private final LocalDateTime timestamp;// thời gian đặt cược
+
+    public BidTransaction(Bidder bidder, Auction auction, double amount) {
         this.bidder = bidder;
         this.auction = auction;
         this.amount = amount;
+        this.timestamp = LocalDateTime.now();
     }
 
-    public User getBidder() {
-        return bidder;
-    }
-
-    public Auction getAuction() {
-        return auction;
-    }
-
-    public double getAmount() {
-        return amount;
-    }
-
-    public void setBidder(User bidder) {
-        this.bidder = bidder;
-    }
-
-    public void setAuction(Auction auction) {
-        this.auction = auction;
-    }
-
-    public void setAmount(double amount) {
-        this.amount = amount;
-    }
-
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
+    public Bidder getBidder() { return bidder; }
+    public Auction getAuction() { return auction; }
+    public double getAmount() { return amount; }
+    public LocalDateTime getTimestamp() { return timestamp; }
 }
