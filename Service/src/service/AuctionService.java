@@ -1,52 +1,61 @@
 package service;
 
 import auction.Auction;
+import auction.AuctionStatus;
 import java.util.*;
 
 public class AuctionService {
 
-    // Nơi lưu tất cả phiên đấu giá (id → Auction)
-    private Map<String, Auction> auctions = new HashMap<>();
+    private final Map<String, Auction> auctions = new HashMap<>();
 
-    // 1. Tạo phiên đấu giá
+    // tạo
     public void create(Auction auction) {
+        if (auction == null || auction.getAuctionId() == null) {
+            throw new IllegalArgumentException("Auction không hợp lệ");
+        }
+
+        if (auctions.containsKey(auction.getAuctionId())) {
+            throw new IllegalArgumentException("ID đã tồn tại");
+        }
+
         auctions.put(auction.getAuctionId(), auction);
-        System.out.println("Đã tạo auction: " + auction.getAuctionId());
     }
 
-    // 2. Lấy 1 phiên đấu giá theo id
+    // lấy 1
     public Auction get(String id) {
-        return auctions.get(id);
+        Auction a = auctions.get(id);
+
+        if (a == null) {
+            throw new NoSuchElementException("Không tìm thấy auction: " + id);
+        }
+
+        return a;
     }
 
-    // 3. Xem tất cả phiên đấu giá
+    // lấy all
     public List<Auction> getAll() {
         return new ArrayList<>(auctions.values());
     }
 
-    // 4. Mở đấu giá
+    // start
     public void start(String id) {
-        Auction a = auctions.get(id);
+        Auction a = get(id);
 
-        if (a == null) {
-            System.out.println("Không tìm thấy auction");
-            return;
+        if (a.getStatus() != AuctionStatus.OPEN) {
+            throw new IllegalStateException("Auction không ở trạng thái OPEN");
         }
 
         a.start();
-        System.out.println("Auction đã bắt đầu");
     }
 
-    // 5. Đóng đấu giá
+    // close
     public void close(String id) {
-        Auction a = auctions.get(id);
+        Auction a = get(id);
 
-        if (a == null) {
-            System.out.println("Không tìm thấy auction");
-            return;
+        if (a.getStatus() != AuctionStatus.RUNNING) {
+            throw new IllegalStateException("Auction chưa chạy");
         }
 
         a.close();
-        System.out.println("Auction đã kết thúc");
     }
 }
