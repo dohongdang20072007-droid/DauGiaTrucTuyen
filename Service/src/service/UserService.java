@@ -5,51 +5,80 @@ import user.Role;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
-/*
- * UserService: quản lý người dùng trong hệ thống
- * (đăng ký, đăng nhập, phân quyền, vô hiệu hóa tài khoản)
- */
 public class UserService {
 
-    // Lưu trữ user theo id (demo in-memory, chưa dùng database)
+    // lưu theo id
     private final Map<String, User> userRepo = new HashMap<>();
 
+    // lưu theo username (để login nhanh)
+    private final Map<String, User> usernameIndex = new HashMap<>();
 
-   //Đăng ký user mới vào hệ thống
+    // đăng ký
     public void register(User user) {
-        userRepo.put(user.getId(), user);
-    }
-
-//tim user theo id
-    public User getById(String id) {
-        return userRepo.get(id);
-    }
-
-//đăng nhập
-    public User login(String username, String passwordHash) {
-        for (User user : userRepo.values()) {
-
-            // kiểm tra username + trạng thái active
-            if (user.getUsername().equals(username)
-                    && user.isActive()) {
-                return user;
-            }
+        if (user == null || user.getId() == null || user.getUsername() == null) {
+            throw new IllegalArgumentException("User không hợp lệ");
         }
-        return null;
+
+        if (userRepo.containsKey(user.getId())) {
+            throw new IllegalArgumentException("ID đã tồn tại");
+        }
+
+        if (usernameIndex.containsKey(user.getUsername())) {
+            throw new IllegalArgumentException("Username đã tồn tại");
+        }
+
+        userRepo.put(user.getId(), user);
+        usernameIndex.put(user.getUsername(), user);
     }
 
-//kiem tra quyền của user
+    // tìm theo id
+    public User getById(String id) {
+        User user = userRepo.get(id);
+
+        if (user == null) {
+            throw new NoSuchElementException("Không tìm thấy user");
+        }
+
+        return user;
+    }
+
+    // login chuẩn
+    public User login(String username, String passwordHash) {
+
+        if (username == null || passwordHash == null) {
+            throw new IllegalArgumentException("Thiếu thông tin đăng nhập");
+        }
+
+        User user = usernameIndex.get(username);
+
+        if (user == null || !user.isActive()) {
+            return null;
+        }
+
+        // check password
+        if (!user.getPasswordHash().equals(passwordHash)) {
+            return null;
+        }
+
+        return user;
+    }
+
+    // kiểm tra role
     public boolean hasRole(String userId, Role role) {
         User user = userRepo.get(userId);
         return user != null && user.getRole() == role;
     }
 
-//khoa tai khoản của user
+    // khóa tài khoản
     public void deactivate(String userId) {
         User user = userRepo.get(userId);
-        if (user != null) {
-            user.deactivate();
+
+        if (user == null) {
+            throw new NoSuchElementException("Không tìm thấy user");
         }
+
+        user.deactivate();
     }
 }
