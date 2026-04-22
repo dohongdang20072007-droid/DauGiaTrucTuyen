@@ -19,9 +19,9 @@ public class AuctionService {
         }
 
         auctions.put(auction.getAuctionId(), auction);
-    }
+    } //luu phien dau gia vao he thong
 
-    // lấy 1
+    // lấy 1 thong id
     public Auction get(String id) {
         Auction a = auctions.get(id);
 
