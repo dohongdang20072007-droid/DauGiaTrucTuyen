@@ -18,6 +18,7 @@ public abstract class User {
         public Role getRole() { return role; }
         public String getId() { return id; }
         public boolean isActive() { return isActive; }
+        public String getPasswordHash() { return passwordHash; }
 
         public void setId(String id) { this.id = id; }
         public void setUsername(String username) { this.username = username; }
