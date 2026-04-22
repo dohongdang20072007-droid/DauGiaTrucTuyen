@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            prefWidth="1100"
+            prefHeight="720"
+            stylesheets="@../css/auction.css"
+            styleClass="app-background">
+
+    <children>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    AnchorPane.topAnchor="0"
+                    AnchorPane.bottomAnchor="0"
+                    AnchorPane.leftAnchor="0"
+                    AnchorPane.rightAnchor="0"
+                    styleClass="main-scroll">
+
+            <content>
+                <VBox alignment="TOP_CENTER"
+                      fillWidth="true"
+                      styleClass="scroll-content">
+
+                    <padding>
+                        <Insets top="24" right="24" bottom="24" left="24"/>
+                    </padding>
+
+                    <children>
+
+                        <VBox maxWidth="1050"
+                              spacing="0"
+                              styleClass="page-card">
+
+                            <children>
+
+                                <!-- Header -->
+                                <HBox alignment="CENTER_LEFT"
+                                      spacing="12"
+                                      prefHeight="72"
+                                      styleClass="header">
+
+                                    <padding>
+                                        <Insets top="0" right="34" bottom="0" left="34"/>
+                                    </padding>
+
+                                    <children>
+                                        <Label text="Auction" styleClass="brand-blue"/>
+                                        <Label text="Hub" styleClass="brand-orange"/>
+
+                                        <Region HBox.hgrow="ALWAYS"/>
+
+                                        <Button fx:id="homeButton"
+                                                text="Trang chủ"
+                                                styleClass="header-link"/>
+
+                                        <Button fx:id="watchListButton"
+                                                text="Theo dõi"
+                                                styleClass="header-link"/>
+
+                                        <Button fx:id="sellerPageButton"
+                                                text="Quản lý sản phẩm"
+                                                styleClass="header-button-blue"/>
+
+                                        <Button fx:id="logoutButton"
+                                                text="Đăng xuất"
+                                                styleClass="header-button-orange"/>
+                                    </children>
+                                </HBox>
+
+                                <!-- Body -->
+                                <VBox spacing="28"
+                                      styleClass="body-section">
+
+                                    <padding>
+                                        <Insets top="30" right="34" bottom="42" left="34"/>
+                                    </padding>
+
+                                    <children>
+
+                                        <!-- Search area -->
+                                        <HBox alignment="CENTER_LEFT"
+                                              spacing="14"
+                                              styleClass="search-section">
+
+                                            <children>
+                                                <VBox spacing="5">
+                                                    <children>
+                                                        <Label text="Tìm kiếm phiên đấu giá"
+                                                               styleClass="small-section-title"/>
+
+                                                        <Label text="Tìm sản phẩm, lọc danh mục và tham gia đặt giá."
+                                                               styleClass="small-section-subtitle"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <Region HBox.hgrow="ALWAYS"/>
+
+                                                <HBox alignment="CENTER_LEFT"
+                                                      spacing="0"
+                                                      styleClass="search-box">
+
+                                                    <children>
+                                                        <TextField fx:id="searchField"
+                                                                   promptText="Search for anything"
+                                                                   HBox.hgrow="ALWAYS"
+                                                                   styleClass="search-input"/>
+
+                                                        <ComboBox fx:id="categoryComboBox"
+                                                                  promptText="All Categories"
+                                                                  prefWidth="165"
+                                                                  styleClass="search-category"/>
+                                                    </children>
+                                                </HBox>
+
+                                                <Button fx:id="searchButton"
+                                                        text="Search"
+                                                        prefWidth="115"
+                                                        styleClass="search-button"/>
+                                            </children>
+                                        </HBox>
+
+                                        <!-- Category nav -->
+                                        <HBox alignment="CENTER_LEFT"
+                                              spacing="10"
+                                              styleClass="category-row">
+
+                                            <children>
+                                                <Button text="Tất cả" styleClass="category-pill-active"/>
+                                                <Button text="Điện tử" styleClass="category-pill"/>
+                                                <Button text="Nghệ thuật" styleClass="category-pill"/>
+                                                <Button text="Xe cộ" styleClass="category-pill"/>
+                                                <Button text="Đồ sưu tầm" styleClass="category-pill"/>
+                                                <Button text="Gia dụng" styleClass="category-pill"/>
+                                                <Button text="Thời trang" styleClass="category-pill"/>
+
+                                                <Region HBox.hgrow="ALWAYS"/>
+
+                                                <ComboBox fx:id="statusComboBox"
+                                                          promptText="Trạng thái"
+                                                          prefWidth="135"
+                                                          styleClass="filter-combo"/>
+
+                                                <ComboBox fx:id="sortComboBox"
+                                                          promptText="Sắp xếp"
+                                                          prefWidth="130"
+                                                          styleClass="filter-combo"/>
+
+                                                <Button fx:id="refreshButton"
+                                                        text="Làm mới"
+                                                        styleClass="light-button"/>
+                                            </children>
+                                        </HBox>
+
+                                        <!-- Hero banner -->
+                                        <HBox alignment="CENTER_LEFT"
+                                              spacing="26"
+                                              styleClass="hero-banner">
+
+                                            <padding>
+                                                <Insets top="34" right="36" bottom="34" left="36"/>
+                                            </padding>
+
+                                            <children>
+                                                <VBox spacing="14"
+                                                      HBox.hgrow="ALWAYS">
+
+                                                    <children>
+                                                        <Label text="Khám phá phiên đấu giá nổi bật"
+                                                               styleClass="hero-title"/>
+
+                                                        <Label text="Theo dõi sản phẩm đang được đấu giá, đặt giá và cập nhật kết quả theo thời gian thực."
+                                                               wrapText="true"
+                                                               styleClass="hero-subtitle"/>
+
+                                                        <HBox spacing="10">
+                                                            <children>
+                                                                <Label text="Realtime bidding"
+                                                                       styleClass="tag-blue"/>
+
+                                                                <Label text="Auto-bid"
+                                                                       styleClass="tag-orange"/>
+
+                                                                <Label text="Marketplace"
+                                                                       styleClass="tag-gray"/>
+                                                            </children>
+                                                        </HBox>
+
+                                                        <Button fx:id="viewHotAuctionsButton"
+                                                                text="Xem phiên nổi bật"
+                                                                styleClass="black-button"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <HBox alignment="CENTER"
+                                                      spacing="18">
+
+                                                    <children>
+                                                        <VBox alignment="CENTER"
+                                                              spacing="8"
+                                                              styleClass="hero-item">
+                                                            <children>
+                                                                <Label text="ITEM"
+                                                                       styleClass="hero-placeholder"/>
+                                                                <Label text="Electronics"
+                                                                       styleClass="hero-item-title"/>
+                                                            </children>
+                                                        </VBox>
+
+                                                        <VBox alignment="CENTER"
+                                                              spacing="8"
+                                                              styleClass="hero-item">
+                                                            <children>
+                                                                <Label text="ART"
+                                                                       styleClass="hero-placeholder"/>
+                                                                <Label text="Art"
+                                                                       styleClass="hero-item-title"/>
+                                                            </children>
+                                                        </VBox>
+
+                                                        <VBox alignment="CENTER"
+                                                              spacing="8"
+                                                              styleClass="hero-item">
+                                                            <children>
+                                                                <Label text="CAR"
+                                                                       styleClass="hero-placeholder"/>
+                                                                <Label text="Vehicle"
+                                                                       styleClass="hero-item-title"/>
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </HBox>
+
+                                        <!-- Section title -->
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <VBox spacing="5">
+                                                    <children>
+                                                        <Label text="Today's Auctions"
+                                                               styleClass="section-title"/>
+
+                                                        <Label text="Các phiên đấu giá sẽ được controller đổ dữ liệu từ model vào bên dưới."
+                                                               styleClass="section-subtitle"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <Region HBox.hgrow="ALWAYS"/>
+
+                                                <Label fx:id="auctionCountLabel"
+                                                       text="8 phiên đấu giá"
+                                                       styleClass="count-badge"/>
+                                            </children>
+                                        </HBox>
+
+                                        <!-- Dynamic auction card container -->
+                                        <FlowPane fx:id="auctionCardContainer"
+                                                  hgap="18"
+                                                  vgap="22"
+                                                  prefWrapLength="980"
+                                                  minHeight="200"
+                                                  styleClass="auction-grid">
+
+                                            <padding>
+                                                <Insets top="2" right="0" bottom="2" left="0"/>
+                                            </padding>
+
+                                            <children>
+
+                                                <!-- Card mẫu để test scroll -->
+                                                <VBox spacing="10" prefWidth="220" styleClass="auction-card">
+                                                    <children>
+                                                        <Label text="Electronics" styleClass="card-tag"/>
+                                                        <Label text="Laptop Gaming RTX" wrapText="true" styleClass="card-title"/>
+                                                        <Label text="Giá hiện tại" styleClass="card-muted"/>
+                                                        <Label text="15.200.000 VND" styleClass="card-price"/>
+                                                        <Label text="Còn lại: 01:25:10" styleClass="card-muted"/>
+                                                        <Label text="18 lượt đặt giá" styleClass="card-muted"/>
+                                                        <Button text="Xem chi tiết" maxWidth="Infinity" styleClass="secondary-button"/>
+                                                        <Button text="Đặt giá" maxWidth="Infinity" styleClass="bid-button"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="10" prefWidth="220" styleClass="auction-card">
+                                                    <children>
+                                                        <Label text="Art" styleClass="card-tag"/>
+                                                        <Label text="Tranh sơn dầu phong cảnh" wrapText="true" styleClass="card-title"/>
+                                                        <Label text="Giá hiện tại" styleClass="card-muted"/>
+                                                        <Label text="2.450.000 VND" styleClass="card-price"/>
+                                                        <Label text="Còn lại: 00:45:22" styleClass="card-muted"/>
+                                                        <Label text="9 lượt đặt giá" styleClass="card-muted"/>
+                                                        <Button text="Xem chi tiết" maxWidth="Infinity" styleClass="secondary-button"/>
+                                                        <Button text="Đặt giá" maxWidth="Infinity" styleClass="bid-button"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="10" prefWidth="220" styleClass="auction-card">
+                                                    <children>
+                                                        <Label text="Vehicle" styleClass="card-tag"/>
+                                                        <Label text="Xe máy Honda Vision" wrapText="true" styleClass="card-title"/>
+                                                        <Label text="Giá hiện tại" styleClass="card-muted"/>
+                                                        <Label text="22.800.000 VND" styleClass="card-price"/>
+                                                        <Label text="Còn lại: 03:12:40" styleClass="card-muted"/>
+                                                        <Label text="26 lượt đặt giá" styleClass="card-muted"/>
+                                                        <Button text="Xem chi tiết" maxWidth="Infinity" styleClass="secondary-button"/>
+                                                        <Button text="Đặt giá" maxWidth="Infinity" styleClass="bid-button"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="10" prefWidth="220" styleClass="auction-card">
+                                                    <children>
+                                                        <Label text="Collectible" styleClass="card-tag"/>
+                                                        <Label text="Đồng hồ cơ Seiko" wrapText="true" styleClass="card-title"/>
+                                                        <Label text="Giá hiện tại" styleClass="card-muted"/>
+                                                        <Label text="4.900.000 VND" styleClass="card-price"/>
+                                                        <Label text="Còn lại: 02:05:14" styleClass="card-muted"/>
+                                                        <Label text="14 lượt đặt giá" styleClass="card-muted"/>
+                                                        <Button text="Xem chi tiết" maxWidth="Infinity" styleClass="secondary-button"/>
+                                                        <Button text="Đặt giá" maxWidth="Infinity" styleClass="bid-button"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="10" prefWidth="220" styleClass="auction-card">
+                                                    <children>
+                                                        <Label text="Electronics" styleClass="card-tag"/>
+                                                        <Label text="Máy ảnh Canon EOS" wrapText="true" styleClass="card-title"/>
+                                                        <Label text="Giá hiện tại" styleClass="card-muted"/>
+                                                        <Label text="8.750.000 VND" styleClass="card-price"/>
+                                                        <Label text="Còn lại: 04:30:00" styleClass="card-muted"/>
+                                                        <Label text="11 lượt đặt giá" styleClass="card-muted"/>
+                                                        <Button text="Xem chi tiết" maxWidth="Infinity" styleClass="secondary-button"/>
+                                                        <Button text="Đặt giá" maxWidth="Infinity" styleClass="bid-button"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="10" prefWidth="220" styleClass="auction-card">
+                                                    <children>
+                                                        <Label text="Home" styleClass="card-tag"/>
+                                                        <Label text="Ghế công thái học" wrapText="true" styleClass="card-title"/>
+                                                        <Label text="Giá hiện tại" styleClass="card-muted"/>
+                                                        <Label text="3.600.000 VND" styleClass="card-price"/>
+                                                        <Label text="Còn lại: 05:10:45" styleClass="card-muted"/>
+                                                        <Label text="7 lượt đặt giá" styleClass="card-muted"/>
+                                                        <Button text="Xem chi tiết" maxWidth="Infinity" styleClass="secondary-button"/>
+                                                        <Button text="Đặt giá" maxWidth="Infinity" styleClass="bid-button"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="10" prefWidth="220" styleClass="auction-card">
+                                                    <children>
+                                                        <Label text="Fashion" styleClass="card-tag"/>
+                                                        <Label text="Túi da vintage" wrapText="true" styleClass="card-title"/>
+                                                        <Label text="Giá hiện tại" styleClass="card-muted"/>
+                                                        <Label text="1.250.000 VND" styleClass="card-price"/>
+                                                        <Label text="Còn lại: 00:30:18" styleClass="card-muted"/>
+                                                        <Label text="5 lượt đặt giá" styleClass="card-muted"/>
+                                                        <Button text="Xem chi tiết" maxWidth="Infinity" styleClass="secondary-button"/>
+                                                        <Button text="Đặt giá" maxWidth="Infinity" styleClass="bid-button"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="10" prefWidth="220" styleClass="auction-card">
+                                                    <children>
+                                                        <Label text="Art" styleClass="card-tag"/>
+                                                        <Label text="Tượng gốm thủ công" wrapText="true" styleClass="card-title"/>
+                                                        <Label text="Giá hiện tại" styleClass="card-muted"/>
+                                                        <Label text="980.000 VND" styleClass="card-price"/>
+                                                        <Label text="Còn lại: 06:18:32" styleClass="card-muted"/>
+                                                        <Label text="4 lượt đặt giá" styleClass="card-muted"/>
+                                                        <Button text="Xem chi tiết" maxWidth="Infinity" styleClass="secondary-button"/>
+                                                        <Button text="Đặt giá" maxWidth="Infinity" styleClass="bid-button"/>
+                                                    </children>
+                                                </VBox>
+
+                                            </children>
+                                        </FlowPane>
+
+                                        <!-- Empty state: sau này controller có dữ liệu thì ẩn cái này -->
+                                        <VBox fx:id="emptyStateBox"
+                                              alignment="CENTER"
+                                              spacing="10"
+                                              prefHeight="150"
+                                              styleClass="empty-state">
+
+                                            <children>
+                                                <Label text="Khu vực này sẽ được thay bằng dữ liệu thật từ model"
+                                                       styleClass="empty-title"/>
+
+                                                <Label text="Các card mẫu hiện chỉ dùng để test giao diện và kiểm tra scroll."
+                                                       wrapText="true"
+                                                       styleClass="empty-desc"/>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Detail preview section -->
+                                        <HBox spacing="18"
+                                              styleClass="bottom-preview">
+
+                                            <children>
+
+                                                <VBox spacing="12"
+                                                      HBox.hgrow="ALWAYS"
+                                                      styleClass="info-card">
+
+                                                    <children>
+                                                        <Label text="Phiên đang chọn"
+                                                               styleClass="info-title"/>
+
+                                                        <Separator/>
+
+                                                        <Label fx:id="detailItemNameLabel"
+                                                               text="Tên sản phẩm"
+                                                               styleClass="detail-title"/>
+
+                                                        <Label fx:id="detailDescriptionLabel"
+                                                               text="Mô tả sản phẩm sẽ được hiển thị tại đây sau khi người dùng chọn một phiên đấu giá."
+                                                               wrapText="true"
+                                                               styleClass="detail-desc"/>
+
+                                                        <HBox spacing="8">
+                                                            <children>
+                                                                <Label text="Giá hiện tại:"
+                                                                       styleClass="small-label"/>
+
+                                                                <Label fx:id="detailCurrentPriceLabel"
+                                                                       text="0 VND"
+                                                                       styleClass="price-label"/>
+                                                            </children>
+                                                        </HBox>
+
+                                                        <HBox spacing="8">
+                                                            <children>
+                                                                <Label text="Người dẫn đầu:"
+                                                                       styleClass="small-label"/>
+
+                                                                <Label fx:id="detailHighestBidderLabel"
+                                                                       text="Chưa có"
+                                                                       styleClass="bold-value"/>
+                                                            </children>
+                                                        </HBox>
+                                                    </children>
+                                                </VBox>
+
+                                                <VBox spacing="12"
+                                                      prefWidth="310"
+                                                      styleClass="info-card">
+
+                                                    <children>
+                                                        <Label text="Đặt giá nhanh"
+                                                               styleClass="info-title"/>
+
+                                                        <Separator/>
+
+                                                        <TextField fx:id="bidAmountField"
+                                                                   promptText="Nhập giá muốn đặt"
+                                                                   prefHeight="40"
+                                                                   styleClass="input-field"/>
+
+                                                        <Button fx:id="placeBidButton"
+                                                                text="Đặt giá"
+                                                                maxWidth="Infinity"
+                                                                prefHeight="42"
+                                                                styleClass="bid-button"/>
+
+                                                        <Button fx:id="viewDetailButton"
+                                                                text="Xem đấu giá trực tiếp"
+                                                                maxWidth="Infinity"
+                                                                prefHeight="40"
+                                                                styleClass="secondary-button"/>
+
+                                                        <Label fx:id="messageLabel"
+                                                               text=""
+                                                               wrapText="true"
+                                                               styleClass="error-label"/>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+
+                                        <!-- Footer -->
+                                        <VBox spacing="18"
+                                              styleClass="footer">
+
+                                            <children>
+
+                                                <HBox spacing="62"
+                                                      alignment="TOP_LEFT">
+
+                                                    <children>
+
+                                                        <VBox spacing="9"
+                                                              prefWidth="150">
+                                                            <children>
+                                                                <Label text="Buy" styleClass="footer-title"/>
+                                                                <Label text="Bidding help" styleClass="footer-link"/>
+                                                                <Label text="Auction guide" styleClass="footer-link"/>
+                                                                <Label text="Saved auctions" styleClass="footer-link"/>
+                                                                <Label text="Stores" styleClass="footer-link"/>
+                                                            </children>
+                                                        </VBox>
+
+                                                        <VBox spacing="9"
+                                                              prefWidth="150">
+                                                            <children>
+                                                                <Label text="Sell" styleClass="footer-title"/>
+                                                                <Label text="Start selling" styleClass="footer-link"/>
+                                                                <Label text="Create auction" styleClass="footer-link"/>
+                                                                <Label text="Seller dashboard" styleClass="footer-link"/>
+                                                                <Label text="Business sellers" styleClass="footer-link"/>
+                                                            </children>
+                                                        </VBox>
+
+                                                        <VBox spacing="9"
+                                                              prefWidth="170">
+                                                            <children>
+                                                                <Label text="AuctionHub" styleClass="footer-title"/>
+                                                                <Label text="About us" styleClass="footer-link"/>
+                                                                <Label text="News" styleClass="footer-link"/>
+                                                                <Label text="Careers" styleClass="footer-link"/>
+                                                                <Label text="Policies" styleClass="footer-link"/>
+                                                            </children>
+                                                        </VBox>
+
+                                                        <VBox spacing="9"
+                                                              prefWidth="190">
+                                                            <children>
+                                                                <Label text="Help &amp; Contact" styleClass="footer-title"/>
+                                                                <Label text="Help Center" styleClass="footer-link"/>
+                                                                <Label text="Contact us" styleClass="footer-link"/>
+                                                                <Label text="Payment support" styleClass="footer-link"/>
+                                                                <Label text="Auction rules" styleClass="footer-link"/>
+                                                            </children>
+                                                        </VBox>
+
+                                                        <VBox spacing="9"
+                                                              prefWidth="170">
+                                                            <children>
+                                                                <Label text="Community" styleClass="footer-title"/>
+                                                                <Label text="Announcements" styleClass="footer-link"/>
+                                                                <Label text="Auction community" styleClass="footer-link"/>
+                                                                <Label text="Feedback" styleClass="footer-link"/>
+                                                                <Label text="Developers" styleClass="footer-link"/>
+                                                            </children>
+                                                        </VBox>
+
+                                                    </children>
+                                                </HBox>
+
+                                                <Separator/>
+
+                                                <HBox alignment="CENTER_LEFT"
+                                                      spacing="8">
+
+                                                    <children>
+                                                        <Label text="© 2026 AuctionHub. All Rights Reserved."
+                                                               styleClass="footer-copy"/>
+
+                                                        <Region HBox.hgrow="ALWAYS"/>
+
+                                                        <Label text="User Agreement" styleClass="footer-bottom-link"/>
+                                                        <Label text="Privacy" styleClass="footer-bottom-link"/>
+                                                        <Label text="Cookies" styleClass="footer-bottom-link"/>
+                                                        <Label text="Accessibility" styleClass="footer-bottom-link"/>
+                                                    </children>
+                                                </HBox>
+
+                                            </children>
+                                        </VBox>
+
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+</AnchorPane>

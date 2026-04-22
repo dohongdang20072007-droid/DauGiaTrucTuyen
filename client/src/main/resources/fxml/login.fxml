@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            prefWidth="900"
+            prefHeight="560"
+            stylesheets="@../css/login.css"
+            styleClass="app-background">
+
+    <children>
+
+        <!-- Main rounded page -->
+        <AnchorPane styleClass="page-card"
+                    AnchorPane.topAnchor="24"
+                    AnchorPane.bottomAnchor="24"
+                    AnchorPane.leftAnchor="24"
+                    AnchorPane.rightAnchor="24">
+
+            <children>
+
+                <!-- Header -->
+                <HBox alignment="CENTER_LEFT"
+                      spacing="12"
+                      prefHeight="64"
+                      AnchorPane.topAnchor="0"
+                      AnchorPane.leftAnchor="0"
+                      AnchorPane.rightAnchor="0"
+                      styleClass="header">
+
+                    <children>
+                        <Label text="Auction" styleClass="brand-blue" />
+                        <Label text="Hub" styleClass="brand-orange" />
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <Label text="Online Auction System" styleClass="header-subtitle" />
+                    </children>
+                </HBox>
+
+                <!-- Left intro -->
+                <VBox spacing="18"
+                      AnchorPane.leftAnchor="70"
+                      AnchorPane.topAnchor="150"
+                      prefWidth="380">
+
+                    <children>
+                        <Label text="Mua bán thông qua đấu giá trực tuyến"
+                               wrapText="true"
+                               styleClass="hero-title" />
+
+                        <Label text="Theo dõi phiên đấu giá, đặt giá và cập nhật kết quả theo thời gian thực."
+                               wrapText="true"
+                               styleClass="hero-subtitle" />
+
+                        <HBox spacing="10">
+                            <children>
+                                <Label text="Realtime bidding" styleClass="tag-blue" />
+                                <Label text="Auto-bid" styleClass="tag-orange" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Decorative circles -->
+                <Circle centerX="120" centerY="455" radius="65"
+                        styleClass="circle-blue" />
+
+                <Circle centerX="430" centerY="145" radius="42"
+                        styleClass="circle-orange" />
+
+                <Circle centerX="810" centerY="475" radius="90"
+                        styleClass="circle-blue" />
+
+                <!-- Login card -->
+                <VBox alignment="CENTER"
+                      spacing="15"
+                      prefWidth="360"
+                      prefHeight="360"
+                      AnchorPane.topAnchor="118"
+                      AnchorPane.rightAnchor="78"
+                      styleClass="login-card">
+
+                    <children>
+
+                        <Label text="Đăng nhập" styleClass="login-title" />
+
+                        <Label text="Truy cập tài khoản để tham gia đấu giá"
+                               styleClass="login-subtitle" />
+
+                        <TextField fx:id="usernameField"
+                                   promptText="Tên đăng nhập"
+                                   maxWidth="290"
+                                   prefHeight="40"
+                                   styleClass="input-field" />
+
+                        <PasswordField fx:id="passwordField"
+                                       promptText="Mật khẩu"
+                                       maxWidth="290"
+                                       prefHeight="40"
+                                       styleClass="input-field" />
+
+                        <Button fx:id="loginButton"
+                                text="Đăng nhập"
+                                maxWidth="290"
+                                prefHeight="42"
+                                styleClass="primary-button" />
+
+                        <Button fx:id="registerButton"
+                                text="Tạo tài khoản mới"
+                                maxWidth="290"
+                                prefHeight="38"
+                                styleClass="secondary-button" />
+
+                        <Label fx:id="errorLabel"
+                               text=""
+                               styleClass="error-label" />
+
+                    </children>
+                </VBox>
+
+            </children>
+        </AnchorPane>
+
+    </children>
+</AnchorPane>
