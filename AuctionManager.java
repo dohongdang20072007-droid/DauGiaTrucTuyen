@@ -22,9 +22,9 @@ public class AuctionManager {
 
     public Auction findAuction(String id) {
       for (Auction a : auctions) {
-        if (a.getAuctionId.equals(id)) {
+        if (a.getAuctionId().equals(id)) {
           return a;
         }
-        return null;
-    }
+      }
+      return null;
 }
