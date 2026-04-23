@@ -1,8 +1,6 @@
 package auction;
-
 import user.Bidder; // 
 import java.time.LocalDateTime;
-
 public class Auction {
     private String auctionId;
     private String itemName;

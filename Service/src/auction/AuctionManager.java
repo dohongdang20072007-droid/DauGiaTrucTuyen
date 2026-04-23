@@ -1,5 +1,4 @@
 package auction;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,13 +17,16 @@ public class AuctionManager {
         return instance;
     }
 
-    public void addAuction(Auction a) { auctions.add(a); }
+    public void addAuction(Auction a) {
+        auctions.add(a);
+    }
 
     public Auction findAuction(String id) {
-      for (Auction a : auctions) {
-        if (a.getAuctionId().equals(id)) {
-          return a;
+        for (Auction a : auctions) {
+            if (a.getAuctionId().equals(id)) { // sửa tên method cho đúng
+                return a;
+            }
         }
-      }
-      return null;
+        return null; // để ngoài vòng lặp
+    }
 }

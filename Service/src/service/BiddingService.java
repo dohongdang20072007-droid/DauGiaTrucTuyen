@@ -1,10 +1,8 @@
 package service;
-
 import auction.Auction;
 import user.Bidder;
 import user.Role;
 import user.User;
-import auction.AuctionStatus;
 public class BiddingService {
 
     private final AuctionService auctionService;
