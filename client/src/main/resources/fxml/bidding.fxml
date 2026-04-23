@@ -39,7 +39,6 @@
 
                             <children>
 
-                                <!-- Header -->
                                 <HBox alignment="CENTER_LEFT"
                                       spacing="12"
                                       prefHeight="72"
@@ -55,7 +54,7 @@
 
                                         <Region HBox.hgrow="ALWAYS"/>
 
-                                        <Button fx:id="backToAuctionButton"
+                                        <Button fx:id="backButton"
                                                 text="← Danh sách đấu giá"
                                                 styleClass="header-link"/>
 
@@ -69,7 +68,6 @@
                                     </children>
                                 </HBox>
 
-                                <!-- Body -->
                                 <VBox spacing="24"
                                       styleClass="body-section">
 
@@ -79,7 +77,6 @@
 
                                     <children>
 
-                                        <!-- Title row -->
                                         <HBox alignment="CENTER_LEFT">
                                             <children>
                                                 <VBox spacing="6">
@@ -100,19 +97,16 @@
                                             </children>
                                         </HBox>
 
-                                        <!-- Main content -->
                                         <HBox spacing="20"
                                               alignment="TOP_LEFT">
 
                                             <children>
 
-                                                <!-- Left/main column -->
                                                 <VBox spacing="20"
                                                       HBox.hgrow="ALWAYS">
 
                                                     <children>
 
-                                                        <!-- Product summary -->
                                                         <HBox spacing="22"
                                                               alignment="CENTER_LEFT"
                                                               styleClass="product-card">
@@ -147,7 +141,7 @@
                                                                                styleClass="product-title"/>
 
                                                                         <Label fx:id="itemDescriptionLabel"
-                                                                               text="Mô tả sản phẩm sẽ được controller lấy từ model Item và hiển thị tại đây."
+                                                                               text="Mô tả sản phẩm hiển thị mẫu ở đây."
                                                                                wrapText="true"
                                                                                styleClass="product-desc"/>
 
@@ -167,7 +161,6 @@
                                                             </children>
                                                         </HBox>
 
-                                                        <!-- Bid control -->
                                                         <VBox spacing="16"
                                                               styleClass="bid-panel">
 
@@ -242,7 +235,6 @@
                                                             </children>
                                                         </VBox>
 
-                                                        <!-- Bid history -->
                                                         <VBox spacing="14"
                                                               styleClass="history-panel">
 
@@ -295,13 +287,11 @@
                                                     </children>
                                                 </VBox>
 
-                                                <!-- Right sidebar -->
                                                 <VBox spacing="18"
                                                       prefWidth="310">
 
                                                     <children>
 
-                                                        <!-- Auction info -->
                                                         <VBox spacing="12"
                                                               styleClass="side-card">
 
@@ -313,62 +303,41 @@
 
                                                                 <HBox spacing="8">
                                                                     <children>
-                                                                        <Label text="Mã phiên:"
-                                                                               styleClass="side-label"/>
-
-                                                                        <Label fx:id="auctionIdLabel"
-                                                                               text="AUC-0001"
-                                                                               styleClass="side-value"/>
+                                                                        <Label text="Mã phiên:" styleClass="side-label"/>
+                                                                        <Label fx:id="auctionIdLabel" text="AUC-0001" styleClass="side-value"/>
                                                                     </children>
                                                                 </HBox>
 
                                                                 <HBox spacing="8">
                                                                     <children>
-                                                                        <Label text="Giá khởi điểm:"
-                                                                               styleClass="side-label"/>
-
-                                                                        <Label fx:id="startPriceLabel"
-                                                                               text="0 VND"
-                                                                               styleClass="side-value"/>
+                                                                        <Label text="Giá khởi điểm:" styleClass="side-label"/>
+                                                                        <Label fx:id="startPriceLabel" text="0 VND" styleClass="side-value"/>
                                                                     </children>
                                                                 </HBox>
 
                                                                 <HBox spacing="8">
                                                                     <children>
-                                                                        <Label text="Bước giá:"
-                                                                               styleClass="side-label"/>
-
-                                                                        <Label fx:id="minIncrementLabel"
-                                                                               text="100.000 VND"
-                                                                               styleClass="side-value"/>
+                                                                        <Label text="Bước giá:" styleClass="side-label"/>
+                                                                        <Label fx:id="minIncrementLabel" text="100.000 VND" styleClass="side-value"/>
                                                                     </children>
                                                                 </HBox>
 
                                                                 <HBox spacing="8">
                                                                     <children>
-                                                                        <Label text="Người dẫn đầu:"
-                                                                               styleClass="side-label"/>
-
-                                                                        <Label fx:id="highestBidderLabel"
-                                                                               text="Chưa có"
-                                                                               styleClass="side-value"/>
+                                                                        <Label text="Người dẫn đầu:" styleClass="side-label"/>
+                                                                        <Label fx:id="highestBidderLabel" text="Chưa có" styleClass="side-value"/>
                                                                     </children>
                                                                 </HBox>
 
                                                                 <HBox spacing="8">
                                                                     <children>
-                                                                        <Label text="Kết thúc:"
-                                                                               styleClass="side-label"/>
-
-                                                                        <Label fx:id="endTimeLabel"
-                                                                               text="--"
-                                                                               styleClass="side-value"/>
+                                                                        <Label text="Kết thúc:" styleClass="side-label"/>
+                                                                        <Label fx:id="endTimeLabel" text="--" styleClass="side-value"/>
                                                                     </children>
                                                                 </HBox>
                                                             </children>
                                                         </VBox>
 
-                                                        <!-- Auto bid -->
                                                         <VBox spacing="12"
                                                               styleClass="side-card">
 
@@ -404,7 +373,6 @@
                                                             </children>
                                                         </VBox>
 
-                                                        <!-- Recent activity -->
                                                         <VBox spacing="12"
                                                               styleClass="side-card">
 
