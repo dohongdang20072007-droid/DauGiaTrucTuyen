@@ -67,5 +67,6 @@ AuctionWebProject/
 
 ## Phân công nhiệm vụ
 
-![Phân công nhiệm vụ](https://github.com/user-attachments/assets/ddd91460-7288-4bb4-b7a1-598be7b68aff)
+![Phân công nhiệm vụ 1](https://github.com/user-attachments/assets/ddd91460-7288-4bb4-b7a1-598be7b68aff)
 
+![Phân công nhiệm vụ 2](https://github.com/user-attachments/assets/50546cb4-f629-416d-a35a-10d5b83b4e79)
