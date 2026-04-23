@@ -1,16 +1,16 @@
 package auction;
 import user.Bidder; // 
 import java.time.LocalDateTime;
-public class Auction {
-    private String auctionId;
+import entity.Entity;
+public class Auction extends Entity {
     private String itemName;
     private double currentPrice;
     private Bidder highestBidder;
     private LocalDateTime endTime;
     private AuctionStatus status;
 
-    public Auction(String auctionId, String itemName, double startPrice, LocalDateTime endTime) {
-        this.auctionId = auctionId;
+    public Auction(String id, String itemName, double startPrice, LocalDateTime endTime) {
+        super(id);
         this.itemName = itemName;
         this.currentPrice = startPrice;
         this.endTime = endTime;
@@ -43,7 +43,7 @@ public class Auction {
     public void close() { this.status = AuctionStatus.FINISHED; }
     public double getCurrentPrice() { return currentPrice; }
     public Bidder getHighestBidder() { return highestBidder; }
-    public String getAuctionId() { return auctionId; }
+    public String getId() { return getId(); }
     public String getItemName() { return itemName; }
     public LocalDateTime getEndTime() { return endTime; }
     public AuctionStatus getStatus() { return status; }
