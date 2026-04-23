@@ -204,10 +204,8 @@ auction-system/
 ├── pom.xml / build.gradle          
   // Quản lý dependency
 
+```
+
 ## UML
 
 ![UML](https://github.com/user-attachments/assets/07cb4182-cf9f-483c-84d2-e287e0eb666b)
-
-
-
-```
