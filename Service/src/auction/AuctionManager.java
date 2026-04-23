@@ -23,7 +23,7 @@ public class AuctionManager {
 
     public Auction findAuction(String id) {
         for (Auction a : auctions) {
-            if (a.getAuctionId().equals(id)) { // sửa tên method cho đúng
+            if (a.getId().equals(id)) { // sửa tên method cho đúng
                 return a;
             }
         }

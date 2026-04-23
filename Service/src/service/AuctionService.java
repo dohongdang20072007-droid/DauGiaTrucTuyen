@@ -10,15 +10,15 @@ public class AuctionService {
 
     // tạo
     public void create(Auction auction) {
-        if (auction == null || auction.getAuctionId() == null) {
+        if (auction == null || auction.getId() == null) {
             throw new IllegalArgumentException("Auction không hợp lệ");
         }
 
-        if (auctions.containsKey(auction.getAuctionId())) {
+        if (auctions.containsKey(auction.getId())) {
             throw new IllegalArgumentException("ID đã tồn tại");
         }
 
-        auctions.put(auction.getAuctionId(), auction);
+        auctions.put(auction.getId(), auction);
     } //luu phien dau gia vao he thong
 
     // lấy 1 thong id

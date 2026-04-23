@@ -1,4 +1,4 @@
 package user;
 public enum Role {
-  ADMIN,SELLER,BIDDER;
+  ADMIN,SELLER,BIDDER
 }
