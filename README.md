@@ -64,3 +64,8 @@ AuctionWebProject/
       └── report.docx
 
 ```
+
+## Phân công nhiệm vụ
+
+![Phân công nhiệm vụ](https://github.com/user-attachments/assets/ddd91460-7288-4bb4-b7a1-598be7b68aff)
+
