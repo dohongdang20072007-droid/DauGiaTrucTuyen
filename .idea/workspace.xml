@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="37411bc9-8103-40d9-9e1a-4122fd7919ba" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/model_database" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/model/auction/Auction.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/model/base/Entity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/model/base/Identifiable.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/model/bid/AutoBid.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/model/bid/BidTransaction.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/model/item/Art.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/model/item/Electronics.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/model/item/Item.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/model/item/Vehicle.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/model/user/Admin.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/model/user/Bidder.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/model/user/Seller.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/model/user/User.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/shared/dto/AuctionDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/shared/dto/BidDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/shared/dto/ItemDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/shared/dto/UserDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/shared/enums/AuctionStatus.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/shared/enums/ItemType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared-model/shared/enums/Role.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Service/Service.iml" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="Items" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;vuanh1006&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/dohongdang20072007-droid/DauGiaTrucTuyen.git&quot;,
+    &quot;accountId&quot;: &quot;fb676699-4311-4325-b59d-1ad2563c7b87&quot;
+  }
+}</component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="AISelfReview" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
+  <component name="ProjectId" id="3ByU0G2c8tOa8Tg0XN7DOrjJIu4" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Notification.DisplayName-DoNotAsk-git.update.no.tracked.branch.error": "Cannot update",
+    "Notification.DoNotAsk-git.update.no.tracked.branch.error": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "Service",
+    "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/admin/IdeaProjects",
+    "onboarding.tips.debug.path": "C:/Users/admin/IdeaProjects/DauGiaTrucTuyen/Service/src/Main.java",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "to.speed.mode.migration.done": "true"
+  },
+  "keyToStringList": {
+    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
+      "TEXT"
+    ]
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\admin\IdeaProjects" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\admin\IdeaProjects\DauGiaTrucTuyen\Service\src\auction" />
+      <recent name="C:\Users\admin\IdeaProjects\DauGiaTrucTuyen\Items\src" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="DauGiaTrucTuyen" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="DauGiaTrucTuyen" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.31033.145" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="37411bc9-8103-40d9-9e1a-4122fd7919ba" name="Changes" comment="" />
+      <created>1775460579223</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1775460579223</updated>
+    </task>
+    <task id="LOCAL-00001" summary="chinh loi code">
+      <option name="closed" value="true" />
+      <created>1775480839726</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1775480839726</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="chinh loi code" />
+    <option name="LAST_COMMIT_MESSAGE" value="chinh loi code" />
+  </component>
+</project>
