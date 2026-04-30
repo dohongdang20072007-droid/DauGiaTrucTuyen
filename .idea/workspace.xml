@@ -5,28 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="37411bc9-8103-40d9-9e1a-4122fd7919ba" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/model_database" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/model/auction/Auction.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/model/base/Entity.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/model/base/Identifiable.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/model/bid/AutoBid.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/model/bid/BidTransaction.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/model/item/Art.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/model/item/Electronics.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/model/item/Item.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/model/item/Vehicle.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/model/user/Admin.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/model/user/Bidder.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/model/user/Seller.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/model/user/User.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/shared/dto/AuctionDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/shared/dto/BidDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/shared/dto/ItemDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/shared/dto/UserDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/shared/enums/AuctionStatus.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/shared/enums/ItemType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared-model/shared/enums/Role.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Service/Service.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -89,7 +68,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "Service",
+    "git-widget-placeholder": "shared-model",
     "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
