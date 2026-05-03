@@ -1,0 +1,32 @@
+# Maven / Java build
+target/
+*/target/
+*.class
+
+# IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local uploads / generated images
+uploads/
+client/uploads/
+client-image-map.properties
+
+# Database local files
+*.db
+*.mv.db
+*.trace.db
+
+# Secrets / local config
+.env
+application-local.properties

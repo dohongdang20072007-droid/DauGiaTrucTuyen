@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.BidHistoryController"
+            styleClass="scene-bg"
+            prefWidth="1000" prefHeight="600">
+
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT">
+            <Label text="Price History Chart" styleClass="topbar-title"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="12" padding="24">
+            <LineChart fx:id="priceChart" VBox.vgrow="ALWAYS" styleClass="chart">
+                <xAxis>
+                    <NumberAxis fx:id="xAxis" label="Time (seconds elapsed)"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis fx:id="yAxis" label="Price ($)"/>
+                </yAxis>
+            </LineChart>
+        </VBox>
+    </center>
+</BorderPane>
