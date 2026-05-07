@@ -1,7 +1,7 @@
 ```text
-auction-system/
+auction-system/    
 │
-├── client/                                  [Bắt buộc] Ứng dụng JavaFX phía người dùng
+├── client/                                  [Bắt buộc] Ứng dụng JavaFX phía người dùng     
 │   ├── src/main/java/
 │   │   ├── app/
 │   │   │   └── MainApp.java                [Bắt buộc] Điểm khởi chạy client JavaFX
@@ -145,7 +145,7 @@ auction-system/
 │   ├── schema.sql                          [Bắt buộc] Tạo bảng users, items, auctions, bids, auto_bids
 │   └── seed.sql                            [Bắt buộc] Dữ liệu mẫu để demo / test
 │
-├── tests/
+├── tests/           
 │   ├── unit/
 │   │   ├── AuctionServiceTest.java         [Bắt buộc] Test tạo, sửa và truy vấn auction
 │   │   ├── AuctionManagerTest.java         [Bắt buộc] Test mở/kết thúc auction, chuyển trạng thái và xác định winner
@@ -162,5 +162,5 @@ auction-system/
 │
 ├── pom.xml                                 [Bắt buộc] Maven build, dependency và test
 │
-└── README.md                               [Bắt buộc] Tài liệu mô tả project, cấu trúc, chức năng và cách chạy
+└── README.md                               [Bắt buộc] Tài liệu mô tả project, cấu trúc, chức năng và cách chạy  
 ```
