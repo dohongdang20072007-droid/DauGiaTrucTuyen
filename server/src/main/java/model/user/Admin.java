@@ -1,10 +1,10 @@
 package model.user;
 
-import shared.enums.Role;
+import enums.Role;
 
-/**
- * Quản trị viên hệ thống.
- */
+import java.util.Collection;
+
+/** Quản trị viên hệ thống. */
 public class Admin extends User {
 
     public Admin(String username, String passwordHash, String email) {
@@ -14,6 +14,12 @@ public class Admin extends User {
     public Admin(String id, String username, String passwordHash,
                  String email, boolean active) {
         super(id, username, passwordHash, email, Role.ADMIN, active);
+    }
+
+    public Admin(String id, String username, String passwordHash,
+                 String email, boolean active, Collection<Role> roles) {
+        super(id, username, passwordHash, email, roles, active);
+        addRole(Role.ADMIN);
     }
 
     @Override

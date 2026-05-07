@@ -1,7 +1,7 @@
 package model.auction;
 
 import model.base.Entity;
-import shared.enums.AuctionStatus;
+import enums.AuctionStatus;
 
 import java.time.LocalDateTime;
 

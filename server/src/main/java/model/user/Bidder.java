@@ -1,10 +1,10 @@
 package model.user;
 
-import shared.enums.Role;
+import enums.Role;
 
-/**
- * Người tham gia đấu giá.
- */
+import java.util.Collection;
+
+/** Người tham gia đấu giá. */
 public class Bidder extends User {
 
     private double balance;
@@ -20,8 +20,22 @@ public class Bidder extends User {
         this.balance = balance;
     }
 
-    public double getBalance()            { return balance; }
-    public void setBalance(double balance){ this.balance = balance; touch(); }
+    public Bidder(String id, String username, String passwordHash,
+                  String email, boolean active, double balance,
+                  Collection<Role> roles) {
+        super(id, username, passwordHash, email, roles, active);
+        addRole(Role.BIDDER);
+        this.balance = balance;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void setBalance(double balance) {
+        this.balance = balance;
+        touch();
+    }
 
     @Override
     public String printInfo() {

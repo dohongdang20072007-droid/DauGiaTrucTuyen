@@ -1,4 +1,4 @@
-package shared.enums;
+package enums;
 
 public enum AuctionStatus {
     OPEN,

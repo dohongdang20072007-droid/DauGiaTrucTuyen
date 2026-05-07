@@ -1,6 +1,6 @@
 package model.item;
 
-import shared.enums.ItemType;
+import enums.ItemType;
 
 /**
  * Phương tiện giao thông.

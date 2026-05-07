@@ -1,6 +1,6 @@
 package model.item;
 
-import shared.enums.ItemType;
+import enums.ItemType;
 
 /**
  * Sản phẩm nghệ thuật.

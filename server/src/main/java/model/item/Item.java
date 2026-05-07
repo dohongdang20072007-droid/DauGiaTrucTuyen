@@ -1,7 +1,7 @@
 package model.item;
 
 import model.base.Entity;
-import shared.enums.ItemType;
+import enums.ItemType;
 
 /**
  * Abstract class Item – class cha của các loại sản phẩm đấu giá.

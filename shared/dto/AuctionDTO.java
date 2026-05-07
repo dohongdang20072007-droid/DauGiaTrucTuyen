@@ -1,6 +1,6 @@
 package shared.dto;
 
-import shared.enums.AuctionStatus;
+import enums.AuctionStatus;
 
 import java.time.LocalDateTime;
 

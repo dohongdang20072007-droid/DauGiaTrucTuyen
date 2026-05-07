@@ -1,6 +1,6 @@
 package shared.dto;
 
-import shared.enums.ItemType;
+import enums.ItemType;
 
 public class ItemDTO {
     private String id;
