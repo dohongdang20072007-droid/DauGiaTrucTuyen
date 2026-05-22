@@ -3,6 +3,7 @@ package realtime;
 import org.java_websocket.WebSocket;
 import org.java_websocket.handshake.ClientHandshake;
 import org.java_websocket.server.WebSocketServer;
+import shared.dto.BidDTO;
 import util.JsonUtil;
 
 import java.net.InetSocketAddress;
@@ -11,7 +12,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class RealtimeServer extends WebSocketServer {
+public class RealtimeServer extends WebSocketServer implements AuctionObserver {
 
     private final Set<WebSocket> clients = ConcurrentHashMap.newKeySet();
 
@@ -41,6 +42,13 @@ public class RealtimeServer extends WebSocketServer {
 
         if ("ping".equalsIgnoreCase(message.trim())) {
             conn.send("{\"type\":\"PONG\"}");
+            return;
+        }
+
+        // Hiện tại client gửi SUBSCRIBE để log/đánh dấu theo dõi phiên.
+        // Server đang broadcast theo auctionId nên client sẽ tự lọc phía client.
+        if (message.contains("\"SUBSCRIBE\"")) {
+            conn.send("{\"type\":\"SUBSCRIBED\"}");
         }
     }
 
@@ -57,6 +65,38 @@ public class RealtimeServer extends WebSocketServer {
     public void onStart() {
         System.out.println("Realtime WebSocket Server started on port " + getPort());
         System.out.println("WebSocket endpoint: ws://localhost:" + getPort());
+    }
+
+    /**
+     * Hàm này được AuctionNotifier gọi ngay sau khi có bid mới.
+     * Từ đây server sẽ đẩy BID_UPDATE sang toàn bộ client WebSocket.
+     */
+    @Override
+    public void onBidUpdate(String auctionId, BidDTO bidDTO) {
+        if (bidDTO == null) {
+            return;
+        }
+
+        String winner = bidDTO.getBidderUsername();
+
+        if (winner == null || winner.isBlank()) {
+            winner = bidDTO.getBidder();
+        }
+
+        if (winner == null || winner.isBlank()) {
+            winner = bidDTO.getBidderId();
+        }
+
+        long timestampEpoch = bidDTO.getTimestampMillis() > 0
+                ? bidDTO.getTimestampMillis() / 1000
+                : Instant.now().getEpochSecond();
+
+        broadcastBidUpdate(
+                auctionId,
+                bidDTO.getAmount(),
+                winner,
+                timestampEpoch
+        );
     }
 
     public void broadcast(String message) {
