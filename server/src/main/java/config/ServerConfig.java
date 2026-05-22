@@ -1,11 +1,11 @@
 package config;
 
 /**
- * Cấu hình server: HTTP API port và realtime event port.
+ * Cấu hình port cho server.
  *
  * Lưu ý:
- * - Server hiện dùng SSE, không phải WebSocket thật.
- * - Giữ thêm getWsPort() để MainServer cũ vẫn không lỗi nếu chỗ khác đang gọi.
+ * - Server đang dùng SSE realtime.
+ * - Giữ getWsPort() để code cũ vẫn chạy.
  */
 public class ServerConfig {
 
@@ -40,9 +40,6 @@ public class ServerConfig {
         return realtimePort;
     }
 
-    /**
-     * Backward compatible: code cũ gọi getWsPort() vẫn chạy.
-     */
     public int getWsPort() {
         return realtimePort;
     }
