@@ -10,7 +10,7 @@ import java.util.logging.Logger;
 
 /**
  * Anti-sniping:
- * Nếu có bid trong X giây cuối → gia hạn thêm Y giây.
+ * Nếu có bid trong mấy giây cuối thì gia hạn thêm thời gian.
  */
 public class AntiSnipingService {
 
@@ -24,9 +24,9 @@ public class AntiSnipingService {
     /**
      * Kiểm tra và gia hạn phiên nếu cần.
      *
-     * @param auction      phiên đấu giá (đã được reload từ DB sau bid)
-     * @param thresholdSec số giây cuối để kích hoạt gia hạn (ví dụ: 30)
-     * @param extensionSec số giây gia hạn thêm (ví dụ: 60)
+     * @param auction phiên đấu giá
+     * @param thresholdSec số giây cuối để kích hoạt gia hạn
+     * @param extensionSec số giây được gia hạn thêm
      * @return true nếu đã gia hạn
      */
     public boolean checkAndExtend(Auction auction, long thresholdSec, long extensionSec) {
@@ -37,13 +37,25 @@ public class AntiSnipingService {
         if (secondsLeft <= 0 || secondsLeft > thresholdSec) return false;
 
         try {
-            // Gọi overload nhận Auction object — cập nhật cả object lẫn DB và reset timer
+            // Gia hạn phiên và cập nhật lại timer
             auctionManager.extendAuction(auction, extensionSec);
-            logger.info(String.format("[AntiSniping] Gia hạn auction %s thêm %ds. Còn %ds khi bid.",
-                    auction.getId(), extensionSec, secondsLeft));
+
+            logger.info(String.format(
+                    "[AntiSniping] Gia hạn auction %s thêm %ds. Còn %ds khi bid.",
+                    auction.getId(),
+                    extensionSec,
+                    secondsLeft
+            ));
+
             return true;
+
         } catch (Exception e) {
-            logger.warning("[AntiSniping] Lỗi gia hạn auction " + auction.getId() + ": " + e.getMessage());
+            logger.warning(
+                    "[AntiSniping] Lỗi gia hạn auction "
+                            + auction.getId()
+                            + ": "
+                            + e.getMessage()
+            );
             return false;
         }
     }

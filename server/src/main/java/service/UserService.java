@@ -21,8 +21,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-/** Logic đăng ký, đăng nhập, kiểm tra vai trò. */
-public class UserService {
+/** Logic đăng ký, đăng nhập, kiểm tra role. */public class UserService {
 
     private final UserRepository userRepo;
 
@@ -45,8 +44,7 @@ public class UserService {
         validateRegisterInput(username, password, email);
 
         if (userRepo.findByUsername(username).isPresent()) {
-            throw new IllegalArgumentException("Username đã tồn tại: " + username);
-        }
+            throw new IllegalArgumentException("Username đã tồn tại: " + username);        }
 
         Set<Role> roles = normalizeRoles(requestedRoles, allowAdmin);
         String hash = hashPassword(password);
@@ -69,10 +67,8 @@ public class UserService {
     public UserDTO login(String username, String password) throws SQLException {
         User user = userRepo.findByUsername(username)
                 .orElseThrow(() -> new UserNotFoundException("Không tìm thấy user: " + username));
-
         if (!user.getPasswordHash().equals(hashPassword(password))) {
-            throw new IllegalArgumentException("Sai mật khẩu.");
-        }
+            throw new IllegalArgumentException("Sai mật khẩu.");        }
 
         if (!user.isActive()) {
             throw new IllegalArgumentException("Tài khoản đã bị vô hiệu hóa.");
@@ -93,15 +89,12 @@ public class UserService {
 
     public UserDTO addRole(String userId, Role role) throws SQLException {
         if (role == null) {
-            throw new IllegalArgumentException("Role không hợp lệ.");
-        }
+            throw new IllegalArgumentException("Role không hợp lệ.");        }
         if (role == Role.ADMIN) {
-            throw new SecurityException("Không được tự cấp quyền ADMIN.");
-        }
+            throw new SecurityException("Không được tự cấp quyền ADMIN.");        }
 
         User user = userRepo.findById(userId)
                 .orElseThrow(() -> new UserNotFoundException("Không tìm thấy user: " + userId));
-
         Set<Role> roles = EnumSet.copyOf(user.getRoles());
         roles.add(role);
         if (role == Role.SELLER) {
