@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * Subject / Event-publisher – gửi sự kiện bid mới tới các observer đã đăng ký.
- * Thread-safe nhờ CopyOnWriteArrayList.
+ * Subject / Event-publisher â€“ gá»­i sá»± kiá»‡n bid má»›i tá»›i cÃ¡c observer Ä‘Ã£ Ä‘Äƒng kÃ½.
+ * Thread-safe nhá» CopyOnWriteArrayList.
  */
 public class AuctionNotifier {
 
@@ -33,7 +33,7 @@ public class AuctionNotifier {
     }
 
     /**
-     * Thông báo tới tất cả observer (thread-safe).
+     * ThÃ´ng bÃ¡o tá»›i táº¥t cáº£ observer (thread-safe).
      */
     public void notifyObservers(String auctionId, BidDTO bidDTO) {
         for (AuctionObserver obs : observers) {
