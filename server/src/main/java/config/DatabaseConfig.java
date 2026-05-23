@@ -8,14 +8,14 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 /**
- * Singleton cấu hình kết nối database.
+ * Cấu hình kết nối database.
  *
- * Ưu tiên cấu hình theo thứ tự:
- * 1. Environment variables: DB_URL, DB_USERNAME, DB_PASSWORD
- * 2. JVM system properties: db.url, db.username, db.password
+ * Thứ tự ưu tiên:
+ * 1. Environment variables
+ * 2. JVM system properties
  * 3. application.properties
  *
- * Nếu vẫn thiếu bất kỳ giá trị nào, sẽ throw exception.
+ * Nếu thiếu cấu hình thì báo lỗi.
  */
 public class DatabaseConfig {
 
@@ -59,7 +59,7 @@ public class DatabaseConfig {
     }
 
     /**
-     * Extract host, port, database info from JDBC URL for logging (security: no password logged)
+     * Lấy thông tin database từ JDBC URL để log.
      */
     private String extractDatabaseInfo(String jdbcUrl) {
         try {
@@ -79,7 +79,7 @@ public class DatabaseConfig {
     }
 
     /**
-     * Đọc từ application.properties nếu tồn tại trong classpath
+     * Đọc application.properties trong resources.
      */
     private Properties loadApplicationProperties() {
         Properties props = new Properties();
@@ -98,7 +98,7 @@ public class DatabaseConfig {
     }
 
     /**
-     * Lấy giá trị cấu hình từ các nguồn theo thứ tự ưu tiên
+     * Lấy giá trị config theo thứ tự ưu tiên.
      */
     private String getConfigValue(String envVarName, String envValue,
                                   ConfigProvider systemPropProvider,
@@ -124,10 +124,10 @@ public class DatabaseConfig {
         // Lỗi: không tìm thấy giá trị
         throw new IllegalStateException(
                 String.format("Missing required database configuration: %s. " +
-                        "Please set one of the following:\n" +
-                        "  1. Environment variable: %s\n" +
-                        "  2. JVM system property: %s\n" +
-                        "  3. application.properties: %s",
+                                "Please set one of the following:\n" +
+                                "  1. Environment variable: %s\n" +
+                                "  2. JVM system property: %s\n" +
+                                "  3. application.properties: %s",
                         configName, envVarName, configName.split("\\(")[0].trim().toLowerCase(), configName.split("\\(")[0].trim().toLowerCase()));
     }
 
@@ -152,4 +152,3 @@ public class DatabaseConfig {
         return DriverManager.getConnection(url, username, password);
     }
 }
-
