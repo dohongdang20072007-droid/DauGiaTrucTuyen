@@ -16,6 +16,7 @@ import javafx.stage.Stage;
 import model.AuctionModel;
 import service.ApiClient;
 import util.AlertUtil;
+import util.WindowUtil;
 
 import java.nio.charset.StandardCharsets;
 import java.text.NumberFormat;
@@ -49,6 +50,7 @@ public class BidHistoryController {
     private AuctionModel auction;
     private String currentUserId;
     private boolean myBidHistoryMode = false;
+    private boolean fromAuctionDetail = false;
 
     @FXML
     public void initialize() {
@@ -68,6 +70,7 @@ public class BidHistoryController {
         this.auction = auction;
         this.currentUserId = null;
         this.myBidHistoryMode = false;
+        this.fromAuctionDetail = true;
 
         if (auction == null) {
             renderEmptyAuction();
@@ -86,6 +89,7 @@ public class BidHistoryController {
         this.currentUserId = userId;
         this.auction = null;
         this.myBidHistoryMode = true;
+        this.fromAuctionDetail = false;
 
         hideAuctionSummary();
 
@@ -96,6 +100,23 @@ public class BidHistoryController {
         totalBidLabel.setText("0");
 
         loadBidHistory();
+    }
+
+    public void setGuestHistory() {
+        this.currentUserId = null;
+        this.auction = null;
+        this.myBidHistoryMode = true;
+        this.fromAuctionDetail = false;
+
+        hideAuctionSummary();
+
+        rows.clear();
+
+        subtitleLabel.setText("Lịch sử đặt giá của tôi");
+        statusLabel.setText("Chưa đăng nhập");
+        itemNameLabel.setText("Lịch sử đặt giá của tôi");
+        currentPriceLabel.setText(formatCurrency(0));
+        totalBidLabel.setText("0");
     }
 
     private void renderEmptyAuction() {
@@ -115,15 +136,22 @@ public class BidHistoryController {
 
     @FXML
     private void handleBack() {
-        if (auction != null) {
+        if (fromAuctionDetail && auction != null) {
             navigateToAuctionDetail();
             return;
         }
 
         navigateToHome();
     }
+
     private void navigateToAuctionDetail() {
         try {
+            if (auction == null || auction.getId() == null || auction.getId().isBlank()) {
+                showError("Dữ liệu phiên không hợp lệ", "Không thể quay lại chi tiết phiên đấu giá.");
+                navigateToHome();
+                return;
+            }
+
             FXMLLoader loader = createLoader("/fxml/auction-detail.fxml");
             Parent root = loader.load();
 
@@ -137,6 +165,7 @@ public class BidHistoryController {
             stage.setTitle("AuctionHub - Chi tiết phiên đấu giá");
             stage.setScene(scene);
             stage.show();
+            WindowUtil.fitToScreen(stage);
         } catch (Exception e) {
             showError("Không thể quay lại phiên đấu giá", readableError(e));
         }
@@ -154,6 +183,7 @@ public class BidHistoryController {
             stage.setTitle("AuctionHub - Trang chủ");
             stage.setScene(scene);
             stage.show();
+            WindowUtil.fitToScreen(stage);
         } catch (Exception e) {
             showError("Không thể quay lại", readableError(e));
         }
@@ -167,6 +197,7 @@ public class BidHistoryController {
 
     private void addStylesheet(Scene scene) {
         var css = getClass().getResource(STYLE_CSS);
+
         if (css != null) {
             scene.getStylesheets().add(css.toExternalForm());
         }
@@ -178,7 +209,6 @@ public class BidHistoryController {
             summaryNode.setVisible(false);
             summaryNode.setManaged(false);
         } catch (Exception ignored) {
-            // Nếu layout FXML đổi thì bỏ qua để màn lịch sử vẫn mở được.
         }
     }
 
@@ -309,6 +339,7 @@ public class BidHistoryController {
 
         for (String field : fields) {
             JsonNode value = node.get(field);
+
             if (value != null && !value.isNull()) {
                 return value.asText();
             }
@@ -353,7 +384,7 @@ public class BidHistoryController {
             return "Không xác định";
         }
 
-        return switch (status.trim().toUpperCase()) {
+        return switch (status.trim().toUpperCase(Locale.ROOT)) {
             case "LIVE", "RUNNING" -> "Đang diễn ra";
             case "OPEN", "UPCOMING" -> "Sắp mở";
             case "ENDED", "FINISHED" -> "Đã kết thúc";
@@ -368,7 +399,7 @@ public class BidHistoryController {
             return "Hợp lệ";
         }
 
-        String normalized = status.trim().toUpperCase();
+        String normalized = status.trim().toUpperCase(Locale.ROOT);
 
         return switch (normalized) {
             case "VALID", "ACCEPTED", "SUCCESS", "OK" -> "Hợp lệ";

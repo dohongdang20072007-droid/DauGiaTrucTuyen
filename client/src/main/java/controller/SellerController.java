@@ -1,5 +1,7 @@
 package controller;
 
+import javafx.application.Platform;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -17,8 +19,10 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import model.AuctionModel;
 import service.ClientAuctionService;
+import service.RealtimeClient;
 import util.AlertUtil;
 import util.LocalImageStore;
+import util.WindowUtil;
 
 import java.io.File;
 import java.nio.charset.StandardCharsets;
@@ -35,6 +39,10 @@ public class SellerController {
     private static final int WINDOW_WIDTH = 1200;
     private static final int WINDOW_HEIGHT = 760;
     private static final String STYLE_CSS = "/css/style.css";
+    private static final String REALTIME_LISTENER_KEY = "seller-auction-list";
+
+    private AuctionModel currentEditingAuction;
+    private boolean editMode = false;
 
     @FXML private Label totalItemsLabel;
     @FXML private Label runningAuctionsLabel;
@@ -51,7 +59,7 @@ public class SellerController {
 
     @FXML private TableView<AuctionModel> sellerAuctionTable;
     @FXML private TableColumn<AuctionModel, String> itemNameColumn;
-    @FXML private TableColumn<AuctionModel, Double> priceColumn;
+    @FXML private TableColumn<AuctionModel, String> priceColumn;
     @FXML private TableColumn<AuctionModel, String> statusColumn;
     @FXML private TableColumn<AuctionModel, String> endTimeColumn;
 
@@ -64,15 +72,23 @@ public class SellerController {
         itemTypeBox.setValue("ELECTRONICS");
 
         itemNameColumn.setCellValueFactory(new PropertyValueFactory<>("itemName"));
-        priceColumn.setCellValueFactory(new PropertyValueFactory<>("currentPrice"));
-        statusColumn.setCellValueFactory(data ->
-                new javafx.beans.property.SimpleStringProperty(displaySellerStatus(data.getValue()))
+
+        priceColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(
+                        formatCurrency(data.getValue().getCurrentPrice())
+                )
         );
+
+        statusColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(displaySellerStatus(data.getValue()))
+        );
+
         endTimeColumn.setCellValueFactory(new PropertyValueFactory<>("endTime"));
 
         sellerAuctionTable.setItems(myAuctions);
 
         fillDefaultTimes();
+        setupRealtimeListRefresh();
         loadMyAuctions();
     }
 
@@ -123,7 +139,7 @@ public class SellerController {
                 throw new IllegalStateException("Ảnh upload bị lỗi hoặc rỗng.");
             }
 
-            imageUrlField.setText(target.toAbsolutePath().toUri().toString());
+            imageUrlField.setText("uploads/auctions/" + target.getFileName().toString());
         } catch (Exception e) {
             AlertUtil.showError("Lỗi chọn ảnh", readableError(e));
         }
@@ -133,28 +149,65 @@ public class SellerController {
     private void handleCreateAuction() {
         try {
             AuctionForm form = readAndValidateForm();
-            String sellerId = getCurrentSellerId();
 
-            clientAuctionService.createAuction(
-                    form.itemName(),
-                    form.description(),
-                    form.startPrice(),
-                    form.itemType(),
-                    form.startTime(),
-                    form.endTime(),
-                    sellerId,
-                    form.imageUrl()
-            );
+            if (editMode && currentEditingAuction != null) {
+                String currentSellerId = getCurrentSellerId();
 
-            if (form.imageUrl() != null && !form.imageUrl().isBlank()) {
-                LocalImageStore.saveImageForItem(form.itemName(), form.imageUrl());
+                clientAuctionService.updateAuction(
+                        currentEditingAuction.getId(),
+                        currentSellerId,
+                        form.itemName(),
+                        form.description(),
+                        form.startPrice(),
+                        form.startTime(),
+                        form.endTime(),
+                        form.imageUrl(),
+                        form.itemType()
+                );
+
+                if (form.imageUrl() != null && !form.imageUrl().isBlank()) {
+                    LocalImageStore.saveImageForItem(
+                            form.itemName(),
+                            form.imageUrl()
+                    );
+                }
+
+                AlertUtil.showSuccess("Cập nhật phiên đấu giá thành công.");
+
+                editMode = false;
+                currentEditingAuction = null;
+                itemTypeBox.setDisable(false);
+            } else {
+                String sellerId = getCurrentSellerId();
+
+                clientAuctionService.createAuction(
+                        form.itemName(),
+                        form.description(),
+                        form.startPrice(),
+                        form.itemType(),
+                        form.startTime(),
+                        form.endTime(),
+                        sellerId,
+                        form.imageUrl()
+                );
+
+                if (form.imageUrl() != null && !form.imageUrl().isBlank()) {
+                    LocalImageStore.saveImageForItem(
+                            form.itemName(),
+                            form.imageUrl()
+                    );
+                }
+
+                AlertUtil.showSuccess("Tạo phiên đấu giá thành công.");
             }
 
-            AlertUtil.showSuccess("Tạo phiên đấu giá thành công.");
             clearForm();
             loadMyAuctions();
         } catch (Exception e) {
-            AlertUtil.showError("Tạo phiên đấu giá thất bại", readableError(e));
+            AlertUtil.showError(
+                    "Thao tác thất bại",
+                    readableError(e)
+            );
         }
     }
 
@@ -168,12 +221,55 @@ public class SellerController {
         }
 
         try {
-            clientAuctionService.deleteAuction(selected.getId());
+            clientAuctionService.deleteAuction(
+                    selected.getId(),
+                    getCurrentSellerId()
+            );
+
             AlertUtil.showSuccess("Xóa phiên đấu giá thành công.");
             loadMyAuctions();
         } catch (Exception e) {
             AlertUtil.showError("Xóa phiên thất bại", readableError(e));
         }
+    }
+
+    @FXML
+    private void handleEditAuction() {
+        AuctionModel selected = sellerAuctionTable.getSelectionModel().getSelectedItem();
+
+        if (selected == null) {
+            AlertUtil.showWarning("Vui lòng chọn một phiên đấu giá trước.");
+            return;
+        }
+
+        if (!"OPEN".equalsIgnoreCase(selected.getStatus())) {
+            AlertUtil.showWarning("Chỉ được sửa phiên đấu giá khi phiên chưa bắt đầu.");
+            return;
+        }
+
+        currentEditingAuction = selected;
+        editMode = true;
+
+        itemNameField.setText(selected.getItemName());
+        descriptionArea.setText(selected.getDescription());
+        startPriceField.setText(String.valueOf(selected.getStartPrice()));
+        startTimeField.setText(selected.getStartTime());
+        endTimeField.setText(selected.getEndTime());
+        imageUrlField.setText(selected.getImageUrl());
+
+        String type = selected.getItemType();
+
+        if (type == null || type.isBlank()) {
+            type = "ELECTRONICS";
+        }
+
+        itemTypeBox.setValue(type);
+        itemTypeBox.setDisable(false);
+
+        AlertUtil.showInfo(
+                "Chế độ chỉnh sửa",
+                "Bạn đang chỉnh sửa phiên: " + selected.getItemName()
+        );
     }
 
     @FXML
@@ -183,12 +279,14 @@ public class SellerController {
 
     @FXML
     private void handleBack() {
+        cleanupRealtimeListRefresh();
         navigateTo("/fxml/auction-list.fxml", "Trang chủ", false);
     }
 
     @FXML
     private void handleLogout() {
         try {
+            cleanupRealtimeListRefresh();
             SessionContext.clear();
             navigateTo("/fxml/login.fxml", "Đăng nhập", false);
         } catch (Exception e) {
@@ -219,6 +317,13 @@ public class SellerController {
     private AuctionForm readAndValidateForm() {
         String itemName = text(itemNameField);
         String itemType = itemTypeBox.getValue();
+
+        if ((itemType == null || itemType.isBlank())
+                && editMode
+                && currentEditingAuction != null) {
+            itemType = currentEditingAuction.getItemType();
+        }
+
         String description = descriptionArea.getText() == null ? "" : descriptionArea.getText().trim();
         String imageUrl = text(imageUrlField);
 
@@ -275,21 +380,21 @@ public class SellerController {
         long running = auctions == null
                 ? 0
                 : auctions.stream()
-                  .filter(a -> isRunning(a.getStatus()))
-                  .count();
+                .filter(a -> isRunning(a.getStatus()))
+                .count();
 
         long ended = auctions == null
                 ? 0
                 : auctions.stream()
-                  .filter(a -> isEnded(a.getStatus()))
-                  .count();
+                .filter(a -> isEnded(a.getStatus()))
+                .count();
 
         double revenue = auctions == null
                 ? 0
                 : auctions.stream()
-                  .filter(a -> isEnded(a.getStatus()))
-                  .mapToDouble(AuctionModel::getCurrentPrice)
-                  .sum();
+                .filter(a -> isEnded(a.getStatus()))
+                .mapToDouble(AuctionModel::getCurrentPrice)
+                .sum();
 
         totalItemsLabel.setText(String.valueOf(total));
         runningAuctionsLabel.setText(String.valueOf(running));
@@ -302,7 +407,7 @@ public class SellerController {
             return "Không xác định";
         }
 
-        String status = auction.getStatus().trim().toUpperCase();
+        String status = auction.getStatus().trim().toUpperCase(Locale.ROOT);
 
         return switch (status) {
             case "OPEN" -> "Sắp diễn ra";
@@ -337,7 +442,7 @@ public class SellerController {
             return false;
         }
 
-        String s = status.toUpperCase();
+        String s = status.toUpperCase(Locale.ROOT);
         return s.equals("RUNNING") || s.equals("OPEN") || s.equals("LIVE");
     }
 
@@ -346,7 +451,7 @@ public class SellerController {
             return false;
         }
 
-        String s = status.toUpperCase();
+        String s = status.toUpperCase(Locale.ROOT);
         return s.equals("FINISHED") || s.equals("ENDED") || s.equals("PAID");
     }
 
@@ -355,7 +460,13 @@ public class SellerController {
         descriptionArea.clear();
         startPriceField.clear();
         imageUrlField.clear();
+
+        itemTypeBox.setDisable(false);
         itemTypeBox.setValue("ELECTRONICS");
+
+        editMode = false;
+        currentEditingAuction = null;
+
         fillDefaultTimes();
     }
 
@@ -384,6 +495,7 @@ public class SellerController {
             stage.setTitle("AuctionHub - " + title);
             stage.setScene(scene);
             stage.show();
+            WindowUtil.fitToScreen(stage);
         } catch (Exception e) {
             AlertUtil.showError("Không thể chuyển trang", readableError(e));
         }
@@ -391,6 +503,7 @@ public class SellerController {
 
     private void addStylesheet(Scene scene) {
         var css = getClass().getResource(STYLE_CSS);
+
         if (css != null) {
             scene.getStylesheets().add(css.toExternalForm());
         }
@@ -426,5 +539,25 @@ public class SellerController {
             LocalDateTime endTime,
             String imageUrl
     ) {
+    }
+
+    private void setupRealtimeListRefresh() {
+        RealtimeClient realtimeClient = RealtimeClient.getInstance();
+
+        if (!realtimeClient.isConnected()) {
+            realtimeClient.connect();
+        }
+
+        realtimeClient.addAuctionEventListener(REALTIME_LISTENER_KEY, message -> {
+            if (message == null || message.isBlank()) {
+                return;
+            }
+
+            Platform.runLater(this::loadMyAuctions);
+        });
+    }
+
+    private void cleanupRealtimeListRefresh() {
+        RealtimeClient.getInstance().removeAuctionEventListener(REALTIME_LISTENER_KEY);
     }
 }
