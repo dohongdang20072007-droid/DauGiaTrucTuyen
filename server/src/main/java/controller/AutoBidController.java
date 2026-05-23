@@ -89,7 +89,7 @@ public class AutoBidController implements HttpHandler {
 
     private String readableError(Throwable e) {
         if (e == null) {
-            return "Có lỗi xảy ra.";
+            return "CÃ³ lá»—i xáº£y ra.";
         }
         Throwable current = e;
         while (current != null) {
@@ -98,7 +98,7 @@ public class AutoBidController implements HttpHandler {
             }
             current = current.getCause();
         }
-        return "Có lỗi xảy ra.";
+        return "CÃ³ lá»—i xáº£y ra.";
     }
 
     private void addCorsHeaders(HttpExchange exchange) {

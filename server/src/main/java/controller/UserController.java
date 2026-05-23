@@ -201,15 +201,21 @@ public class UserController implements HttpHandler {
     }
 
     private String readableError(Throwable e) {
+
         if (e == null) {
             return "Có lỗi xảy ra.";
         }
 
         Throwable current = e;
+
         while (current != null) {
-            if (current.getMessage() != null && !current.getMessage().isBlank()) {
+
+            if (current.getMessage() != null
+                    && !current.getMessage().isBlank()) {
+
                 return current.getMessage();
             }
+
             current = current.getCause();
         }
 
