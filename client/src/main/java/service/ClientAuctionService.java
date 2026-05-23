@@ -105,8 +105,8 @@ public class ClientAuctionService {
     public void deleteAuction(String id, String sellerId) throws Exception {
         api.delete("/auctions/" + id + "?sellerId=" + sellerId);
     }
-    public void cancelAuction(String id) throws Exception {
-        api.post("/auctions/" + id + "/cancel", "{}");
+    public void cancelAuction(String id, String adminId) throws Exception {
+        api.post("/auctions/" + id + "/cancel?adminId=" + adminId, "{}");
     }
     public AuctionModel payAuction(String auctionId, String payerId) throws Exception {
         String response = api.payAuction(auctionId, payerId);
