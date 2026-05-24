@@ -4,9 +4,7 @@ import model.base.Entity;
 
 import java.time.LocalDateTime;
 
-/**
- * Ghi lại mỗi lần đặt giá hợp lệ.
- */
+//Ghi lại mỗi lần đặt giá hợp lệ.
 public class BidTransaction extends Entity {
 
     private final String auctionId;

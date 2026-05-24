@@ -2,9 +2,7 @@ package model.item;
 
 import enums.ItemType;
 
-/**
- * Sản phẩm điện tử.
- */
+
 public class Electronics extends Item {
 
     private String brand;
