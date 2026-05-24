@@ -5,5 +5,7 @@ public enum AuctionStatus {
     RUNNING,
     FINISHED,
     PAID,
+    COMPLETED,
     CANCELED
 }
+
