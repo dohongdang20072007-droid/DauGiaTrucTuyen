@@ -45,3 +45,4 @@ public class Seller extends User {
         return super.printInfo() + " store=" + storeName;
     }
 }
+

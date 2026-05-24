@@ -9,13 +9,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Abstract class User.
- *
- * Một account có thể có nhiều quyền nghiệp vụ cùng lúc, ví dụ BIDDER + SELLER.
- * Vẫn giữ cây kế thừa Bidder/Seller/Admin để đúng yêu cầu OOP của bài lớn,
- * nhưng quyền thực tế được kiểm tra bằng roles thay vì chỉ một field role.
- */
+
 public abstract class User extends Entity {
 
     private String username;
@@ -66,8 +60,9 @@ public abstract class User extends Entity {
     }
 
     /**
-     * Role chính để tương thích với code cũ.
-     * ADMIN ưu tiên cao nhất, sau đó SELLER, cuối cùng BIDDER.
+     * ADMIN ưu tiên cao nhất,
+     * sau đó SELLER,
+     * cuối cùng BIDDER.
      */
     public Role getRole() {
         if (roles.contains(Role.ADMIN)) {
@@ -161,3 +156,4 @@ public abstract class User extends Entity {
                 roles, getId(), username, email, active);
     }
 }
+

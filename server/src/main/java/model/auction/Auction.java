@@ -5,18 +5,17 @@ import enums.AuctionStatus;
 
 import java.time.LocalDateTime;
 
-/**
- * Entity phiên đấu giá.
- */
+
 public class Auction extends Entity {
 
     private final String itemId;
     private final String sellerId;
     private double currentPrice;
-    private String currentWinnerId; // null nếu chưa có bid
+    private String currentWinnerId;
     private final LocalDateTime startTime;
     private LocalDateTime endTime;
     private AuctionStatus status;
+    private int antiSnipingExtensions;
 
     public Auction(String itemId, String sellerId, double startingPrice,
                    LocalDateTime startTime, LocalDateTime endTime) {
@@ -27,12 +26,62 @@ public class Auction extends Entity {
         this.currentWinnerId = null;
         this.startTime       = startTime;
         this.endTime         = endTime;
-        this.status          = AuctionStatus.OPEN;
+        // Initialize status based on timing (not hardcoded OPEN)
+        this.status          = computeInitialStatus(startTime, endTime);
+        this.antiSnipingExtensions = 0;
     }
 
     public Auction(String id, String itemId, String sellerId, double currentPrice,
                    String currentWinnerId, LocalDateTime startTime,
                    LocalDateTime endTime, AuctionStatus status) {
+        this(
+                id,
+                itemId,
+                sellerId,
+                currentPrice,
+                currentWinnerId,
+                startTime,
+                endTime,
+                status,
+                0
+        );
+    }
+
+    /**
+     * Tính trạng thái ban đầu khi tạo phiên.
+     *
+     * Nếu chưa tới giờ bắt đầu thì OPEN.
+     * Nếu đang trong thời gian đấu giá thì RUNNING.
+     *
+     * Các trạng thái như FINISHED, COMPLETED, PAID, CANCELED
+     * sẽ được xử lý ở các bước sau.
+     */
+    private static AuctionStatus computeInitialStatus(LocalDateTime startTime, LocalDateTime endTime) {
+        if (startTime == null || endTime == null) {
+            throw new IllegalArgumentException("Thời gian bắt đầu và kết thúc không được để trống");
+        }
+
+        if (!endTime.isAfter(startTime)) {
+            throw new IllegalArgumentException("Thời gian kết thúc phải sau thời gian bắt đầu");
+        }
+
+        LocalDateTime now = LocalDateTime.now();
+
+        if (!endTime.isAfter(now)) {
+            throw new IllegalArgumentException("Không thể tạo phiên đấu giá đã kết thúc");
+        }
+
+        if (now.isBefore(startTime)) {
+            return AuctionStatus.OPEN;
+        }
+
+        return AuctionStatus.RUNNING;
+    }
+
+    public Auction(String id, String itemId, String sellerId, double currentPrice,
+                   String currentWinnerId, LocalDateTime startTime,
+                   LocalDateTime endTime, AuctionStatus status,
+                   int antiSnipingExtensions) {
         super(id);
         this.itemId          = itemId;
         this.sellerId        = sellerId;
@@ -41,9 +90,9 @@ public class Auction extends Entity {
         this.startTime       = startTime;
         this.endTime         = endTime;
         this.status          = status;
+        this.antiSnipingExtensions = antiSnipingExtensions;
     }
 
-    // ── Getters ────────────────────────────────────────────────
     public String        getItemId()          { return itemId; }
     public String        getSellerId()        { return sellerId; }
     public double        getCurrentPrice()    { return currentPrice; }
@@ -51,8 +100,8 @@ public class Auction extends Entity {
     public LocalDateTime getStartTime()       { return startTime; }
     public LocalDateTime getEndTime()         { return endTime; }
     public AuctionStatus getStatus()          { return status; }
+    public int getAntiSnipingExtensions()     {return antiSnipingExtensions;}
 
-    // ── Setters (nghiệp vụ) ───────────────────────────────────
     public synchronized void updateBid(double newPrice, String bidderId) {
         this.currentPrice    = newPrice;
         this.currentWinnerId = bidderId;
@@ -61,6 +110,11 @@ public class Auction extends Entity {
 
     public synchronized void extendEndTime(long extraSeconds) {
         this.endTime = endTime.plusSeconds(extraSeconds);
+        touch();
+    }
+
+    public synchronized void incrementAntiSnipingExtensions() {
+        this.antiSnipingExtensions++;
         touch();
     }
 
@@ -75,3 +129,4 @@ public class Auction extends Entity {
                 getId(), itemId, status, currentPrice, currentWinnerId, endTime);
     }
 }
+

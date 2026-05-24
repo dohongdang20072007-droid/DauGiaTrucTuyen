@@ -2,9 +2,6 @@ package model.bid;
 
 import model.base.Entity;
 
-/**
- * Cấu hình auto-bidding của một Bidder cho một phiên đấu giá.
- */
 public class AutoBid extends Entity {
 
     private final String auctionId;

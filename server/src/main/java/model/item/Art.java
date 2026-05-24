@@ -2,14 +2,12 @@ package model.item;
 
 import enums.ItemType;
 
-/**
- * Sản phẩm nghệ thuật.
- */
+
 public class Art extends Item {
 
     private String artist;
     private int yearCreated;
-    private String medium; // ví dụ: Oil on canvas
+    private String medium;
 
     public Art(String name, String description, double startingPrice,
                String sellerId, String artist, int yearCreated, String medium) {
