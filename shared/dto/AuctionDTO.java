@@ -1,15 +1,15 @@
 package shared.dto;
-
 import enums.AuctionStatus;
 
 import java.time.LocalDateTime;
 
 public class AuctionDTO {
-    private String id;
 
+    private String id;
     private String itemId;
     private String itemName;
-
+    private String imageUrl;
+    private String itemType;
     private String sellerId;
 
     private double startPrice;
@@ -21,7 +21,6 @@ public class AuctionDTO {
 
     private LocalDateTime startTime;
     private LocalDateTime endTime;
-
     private AuctionStatus status;
 
     public AuctionDTO() {
@@ -57,9 +56,27 @@ public class AuctionDTO {
                       LocalDateTime startTime,
                       LocalDateTime endTime,
                       AuctionStatus status) {
+        this(id, itemId, itemName, null, sellerId, startPrice, currentPrice,
+                currentWinnerId, currentWinner, lastBidder, startTime, endTime, status);
+    }
+
+    public AuctionDTO(String id,
+                      String itemId,
+                      String itemName,
+                      String imageUrl,
+                      String sellerId,
+                      double startPrice,
+                      double currentPrice,
+                      String currentWinnerId,
+                      String currentWinner,
+                      String lastBidder,
+                      LocalDateTime startTime,
+                      LocalDateTime endTime,
+                      AuctionStatus status) {
         this.id = id;
         this.itemId = itemId;
         this.itemName = itemName;
+        this.imageUrl = imageUrl;
         this.sellerId = sellerId;
         this.startPrice = startPrice;
         this.currentPrice = currentPrice;
@@ -83,6 +100,12 @@ public class AuctionDTO {
         return itemName;
     }
 
+    public String getImageUrl() {
+        return imageUrl;
+    }
+    public String getItemType() {
+        return itemType;
+    }
     public String getSellerId() {
         return sellerId;
     }
@@ -119,6 +142,7 @@ public class AuctionDTO {
         return status;
     }
 
+
     public void setId(String id) {
         this.id = id;
     }
@@ -129,6 +153,14 @@ public class AuctionDTO {
 
     public void setItemName(String itemName) {
         this.itemName = itemName;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    public void setItemType(String itemType) {
+        this.itemType = itemType;
     }
 
     public void setSellerId(String sellerId) {
