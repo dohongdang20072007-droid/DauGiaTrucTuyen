@@ -202,7 +202,17 @@ public class BiddingService {
                         )
                 );
 
-        antiSnipingService.checkAndExtend(freshAuction, 30, 60);
+        logger.info("[BiddingService] Before anti-sniping check: auctionId="
+                + freshAuction.getId()
+                + ", status=" + freshAuction.getStatus()
+                + ", endTime=" + freshAuction.getEndTime()
+                + ", extensions=" + freshAuction.getAntiSnipingExtensions());
+
+        boolean extended = antiSnipingService.checkAndExtend(freshAuction, 30, 60);
+
+        logger.info("[BiddingService] After anti-sniping check: extended=" + extended
+                + ", endTime=" + freshAuction.getEndTime()
+                + ", extensions=" + freshAuction.getAntiSnipingExtensions());
 
         BidDTO bidDTO = toDTOWithDetails(transaction);
 
