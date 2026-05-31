@@ -1,93 +1,103 @@
 # Online Auction System
 
-## 1. Giới thiệu
+## 1. Mô tả bài toán và phạm vi hệ thống
 
 Online Auction System là hệ thống đấu giá trực tuyến được xây dựng cho bài tập lớn môn Lập trình nâng cao.
 
-Hệ thống cho phép nhiều người dùng tham gia đấu giá sản phẩm theo thời gian thực. Người dùng có thể đăng ký, đăng nhập, xem danh sách phiên đấu giá, đặt giá, theo dõi lịch sử đấu giá và quản lý sản phẩm tùy theo vai trò.
+Hệ thống cho phép người dùng tham gia đấu giá sản phẩm theo thời gian thực. Người dùng có thể đăng ký, đăng nhập, xem danh sách phiên đấu giá, xem chi tiết sản phẩm, đặt giá, theo dõi lịch sử đấu giá và quản lý sản phẩm tùy theo vai trò.
 
 Phạm vi hệ thống bao gồm:
 
-- Quản lý người dùng với các vai trò Bidder, Seller và Admin
-- Quản lý sản phẩm đấu giá
-- Tham gia đấu giá trực tiếp
-- Cập nhật giá đấu theo thời gian thực
-- Xử lý đồng thời khi nhiều người đặt giá
-- Tự động xử lý kết thúc phiên đấu giá
-- Một số chức năng nâng cao như Auto-Bidding, Anti-sniping và biểu đồ lịch sử giá
+* Quản lý người dùng với các vai trò Bidder, Seller và Admin
+* Quản lý sản phẩm và phiên đấu giá
+* Tham gia đấu giá trực tiếp
+* Cập nhật giá đấu theo thời gian thực
+* Xử lý đồng thời khi nhiều người đặt giá
+* Tự động xử lý kết thúc phiên đấu giá
+* Các chức năng nâng cao như Auto-Bidding, Anti-sniping, ví điện tử và biểu đồ lịch sử giá
 
-## 2. Công nghệ sử dụng
+## 2. Công nghệ sử dụng, môi trường chạy và yêu cầu cài đặt
 
-- Ngôn ngữ lập trình: Java
-- Giao diện người dùng: JavaFX, FXML, CSS
-- Kiến trúc: Client-Server, MVC
-- Giao tiếp dữ liệu: Socket / JSON
-- Cơ sở dữ liệu: MySQL / JDBC
-- Build tool: Maven
-- Unit Test: JUnit, Mockito
-- CI/CD: GitHub Actions
-- Đóng gói ứng dụng: Maven Shade Plugin
+### Công nghệ sử dụng
 
-## 3. Môi trường chạy
+* Java
+* JavaFX, FXML, CSS
+* Maven / Maven Wrapper
+* MySQL
+* JDBC
+* REST API / JSON
+* Realtime update
+* JUnit
+* GitHub Actions
+* Maven Shade Plugin
 
-Yêu cầu cài đặt:
+### Môi trường chạy
 
-- JDK 21 trở lên
-- Maven hoặc Maven Wrapper có sẵn trong project
-- Hệ điều hành: Windows / Linux / macOS
+* JDK 21 trở lên
+* MySQL
+* Windows / Linux / macOS
 
-Kiểm tra phiên bản Java:
+### Kiểm tra môi trường
+
+Kiểm tra Java:
 
 ```bash
 java -version
 ```
 
-Kiểm tra Maven Wrapper trên Windows:
-
-```bash
-mvnw.cmd -version
-```
-
-Hoặc trên PowerShell:
+Kiểm tra Maven Wrapper trên Windows PowerShell:
 
 ```powershell
 .\mvnw.cmd -version
 ```
 
-## 4. Cấu trúc thư mục
+Kiểm tra Maven Wrapper trên Linux/macOS/Git Bash:
+
+```bash
+./mvnw -version
+```
+
+## 3. Cấu trúc thư mục và các module chính
 
 ```text
 .
 ├── .github/
 │   └── workflows/              # Cấu hình GitHub Actions CI/CD
 │
-├── client/
+├── client/                      # Module client JavaFX
 │   ├── src/main/java/           # Mã nguồn phía client
 │   ├── src/main/resources/      # FXML, CSS, tài nguyên giao diện
-│   └── pom.xml                  # Cấu hình Maven cho client
+│   └── pom.xml
 │
-├── server/
-│   ├── src/main/java/           # Mã nguồn phía server
+├── server/                      # Module server
+│   ├── src/main/java/           # REST API, service, DAO, xử lý nghiệp vụ
 │   ├── src/main/resources/      # Tài nguyên phía server
-│   └── pom.xml                  # Cấu hình Maven cho server
+│   └── pom.xml
 │
-├── shared/                      # Các class dùng chung giữa client và server
-├── database/                    # File/script liên quan đến cơ sở dữ liệu
+├── shared/                      # Class, DTO, model dùng chung
+├── database/                    # Script cơ sở dữ liệu
 ├── tests/                       # Unit test cho logic quan trọng
-├── jar/                         # File JAR dùng để nộp và chạy trực tiếp
-│   ├── server.jar               # File JAR chạy server
-│   └── client.jar               # File JAR chạy client
+├── jar/                         # File JAR chạy trực tiếp
+│   ├── server.jar
+│   └── client.jar
 │
-├── client-config.properties     # Cấu hình phía client
-├── client-image-map.properties  # Cấu hình ánh xạ ảnh sản phẩm phía client
+├── client-config.properties     # Cấu hình kết nối phía client
+├── client-image-map.properties  # Cấu hình ánh xạ ảnh sản phẩm
 ├── pom.xml                      # Cấu hình Maven ở thư mục gốc
-├── README.md
-└── mvnw.cmd                     # Maven Wrapper cho Windows
+├── mvnw
+├── mvnw.cmd
+└── README.md
 ```
 
-## 5. Vị trí file JAR
+## 4. Vị trí các file JAR
 
-Hai file JAR dùng để nộp bài nằm tại:
+Hai file JAR dùng để chạy chương trình nằm trong thư mục:
+
+```text
+jar/
+```
+
+Cụ thể:
 
 ```text
 jar/server.jar
@@ -96,245 +106,234 @@ jar/client.jar
 
 Trong đó:
 
-- `server.jar`: chạy server của hệ thống
-- `client.jar`: chạy giao diện client JavaFX
+* `server.jar`: file JAR chạy server
+* `client.jar`: file JAR chạy giao diện client JavaFX
 
-Hai file này đã được đóng gói theo dạng executable fat JAR / uber JAR, có thể chạy trực tiếp bằng lệnh:
+Hai file này được đóng gói theo dạng executable fat JAR / uber JAR và có thể chạy trực tiếp bằng lệnh `java -jar`.
 
-```powershell
-java -jar jar\server.jar
-java -jar jar\client.jar
-```
+## 5. Hướng dẫn build project
 
-Ngoài ra, nếu build lại project, Maven sẽ sinh file JAR tại:
+Tại thư mục gốc của project, build toàn bộ project bằng Maven Wrapper.
 
-```text
-server/target/server.jar
-client/target/client.jar
-```
-
-## 6. Cách build project
-
-Tại thư mục gốc của project, build server bằng lệnh:
+### Windows PowerShell
 
 ```powershell
-.\mvnw.cmd -f server\pom.xml clean package
+.\mvnw.cmd clean package
 ```
 
-Build client bằng lệnh:
+### Linux/macOS/Git Bash
+
+```bash
+./mvnw clean package
+```
+
+Nếu muốn build riêng từng module:
+
+### Build server
 
 ```powershell
-.\mvnw.cmd -f client\pom.xml clean package
+.\mvnw.cmd -f .\server\pom.xml clean package
 ```
 
-Sau khi build thành công, kiểm tra file JAR:
+### Build client
 
 ```powershell
-Get-ChildItem -Recurse -Filter *.jar
+.\mvnw.cmd -f .\client\pom.xml clean package
 ```
 
-Kết quả cần có:
+Sau khi build, file JAR có thể được sinh ra trong thư mục `target` của từng module.
 
-```text
-server\target\server.jar
-client\target\client.jar
-```
-
-Nếu cần cập nhật lại file JAR dùng để nộp trong thư mục `jar/`, copy từ `target` sang `jar` bằng lệnh:
+Nếu cần cập nhật lại file JAR trong thư mục `jar/`, dùng lệnh sau trên Windows PowerShell:
 
 ```powershell
-Copy-Item server\target\server.jar jar\server.jar -Force
-Copy-Item client\target\client.jar jar\client.jar -Force
+Copy-Item .\server\target\server.jar .\jar\server.jar -Force
+Copy-Item .\client\target\client.jar .\jar\client.jar -Force
 ```
 
-## 7. Cách chạy chương trình
+## 6. Hướng dẫn chạy Server/Client
 
 Cần chạy server trước, sau đó mới chạy client.
 
-### Bước 1: Chạy server
+### Bước 1: Chuẩn bị database
 
-Mở terminal thứ nhất tại thư mục gốc project:
+Khởi động MySQL và import script database trong thư mục:
+
+```text
+database/
+```
+
+Sau đó kiểm tra lại thông tin kết nối database trong file cấu hình của server nếu cần.
+
+### Bước 2: Chạy server
+
+Mở terminal thứ nhất tại thư mục gốc project.
+
+Trên Windows PowerShell:
 
 ```powershell
-java -jar jar\server.jar
+java -jar .\jar\server.jar
+```
+
+Trên Linux/macOS/Git Bash:
+
+```bash
+java -jar ./jar/server.jar
 ```
 
 Giữ terminal server đang chạy.
 
-### Bước 2: Chạy client
+### Bước 3: Chạy client
 
-Mở terminal thứ hai tại thư mục gốc project:
+Mở terminal thứ hai tại thư mục gốc project.
+
+Trên Windows PowerShell:
 
 ```powershell
-java -jar jar\client.jar
+java -jar .\jar\client.jar
+```
+
+Trên Linux/macOS/Git Bash:
+
+```bash
+java -jar ./jar/client.jar
 ```
 
 Sau khi chạy, giao diện JavaFX của hệ thống sẽ được mở.
 
-### Bước 3: Chạy nhiều client
+### Bước 4: Chạy nhiều client
 
-Để kiểm thử realtime update hoặc concurrent bidding, mở thêm các terminal khác và chạy lại lệnh client:
+Để kiểm thử realtime update hoặc concurrent bidding, mở thêm các terminal khác và chạy lại lệnh client.
+
+Trên Windows PowerShell:
 
 ```powershell
-java -jar jar\client.jar
+java -jar .\jar\client.jar
 ```
 
 Ví dụ khi demo:
 
 ```text
-Terminal 1: java -jar jar\server.jar
-Terminal 2: java -jar jar\client.jar
-Terminal 3: java -jar jar\client.jar
+Terminal 1: java -jar .\jar\server.jar
+Terminal 2: java -jar .\jar\client.jar
+Terminal 3: java -jar .\jar\client.jar
+```
+
+## 7. Tài khoản mẫu
+
+```text
+Admin:
+username: admin
+password: admin123
+
+Seller:
+username: seller1
+password: seller123
+
+Bidder:
+username: bidder1
+password: bidder123
+
+Bidder:
+username: bidder2
+password: bidder123
 ```
 
 ## 8. Danh sách chức năng đã hoàn thành
 
-### 8.1 Quản lý người dùng
+### Quản lý người dùng
 
-- Đăng ký tài khoản
-- Đăng nhập tài khoản
-- Phân quyền theo vai trò:
-  - Bidder
-  - Seller
-  - Admin
-- Kiểm tra dữ liệu đăng nhập, đăng ký
-- Hiển thị thông báo lỗi khi thông tin không hợp lệ
+* Đăng ký tài khoản
+* Đăng nhập tài khoản
+* Phân quyền theo vai trò Bidder, Seller và Admin
+* Kiểm tra dữ liệu đăng nhập, đăng ký
+* Hiển thị thông báo lỗi khi thông tin không hợp lệ
 
-### 8.2 Quản lý sản phẩm đấu giá
+### Quản lý sản phẩm và phiên đấu giá
 
-- Seller có thể thêm sản phẩm đấu giá
-- Seller có thể sửa thông tin sản phẩm
-- Seller có thể xóa sản phẩm
-- Hiển thị danh sách phiên đấu giá
-- Hiển thị chi tiết sản phẩm đấu giá
-- Quản lý thông tin sản phẩm gồm tên, mô tả, giá khởi điểm, giá hiện tại, thời gian bắt đầu và kết thúc
+* Seller có thể thêm sản phẩm đấu giá
+* Seller có thể sửa thông tin sản phẩm
+* Seller có thể xóa sản phẩm
+* Hiển thị danh sách phiên đấu giá
+* Hiển thị chi tiết sản phẩm đấu giá
+* Quản lý thông tin sản phẩm gồm tên, mô tả, giá khởi điểm, giá hiện tại, thời gian bắt đầu và thời gian kết thúc
 
-### 8.3 Tham gia đấu giá
+### Tham gia đấu giá
 
-- Bidder có thể đặt giá trong phiên đấu giá
-- Kiểm tra giá đặt phải cao hơn giá hiện tại
-- Cập nhật giá cao nhất sau mỗi lượt bid hợp lệ
-- Cập nhật người đang dẫn đầu phiên đấu giá
-- Lưu lịch sử các lượt đặt giá
+* Bidder có thể đặt giá trong phiên đấu giá
+* Kiểm tra giá đặt phải cao hơn giá hiện tại
+* Cập nhật giá cao nhất sau mỗi lượt bid hợp lệ
+* Cập nhật người đang dẫn đầu phiên đấu giá
+* Lưu lịch sử các lượt đặt giá
+* Không cho seller tự đặt giá cho sản phẩm của mình
 
-### 8.4 Kết thúc phiên đấu giá
+### Kết thúc phiên đấu giá
 
-- Tự động xử lý phiên khi hết thời gian
-- Xác định người thắng cuộc
-- Cập nhật trạng thái phiên đấu giá
-- Không cho đặt giá khi phiên đã kết thúc
+* Tự động xử lý phiên khi hết thời gian
+* Xác định người thắng cuộc
+* Cập nhật trạng thái phiên đấu giá
+* Không cho đặt giá khi phiên đã kết thúc
 
-### 8.5 Xử lý lỗi và ngoại lệ
+### Xử lý lỗi và ngoại lệ
 
-- Không cho đặt giá thấp hơn hoặc bằng giá hiện tại
-- Không cho đấu giá khi phiên đã đóng
-- Kiểm tra dữ liệu nhập không hợp lệ
-- Xử lý lỗi kết nối giữa client và server
-- Hiển thị thông báo phù hợp với ngữ cảnh hệ thống
+* Không cho đặt giá thấp hơn hoặc bằng giá hiện tại
+* Không cho đấu giá khi phiên đã đóng
+* Kiểm tra dữ liệu nhập không hợp lệ
+* Xử lý lỗi kết nối giữa client và server
+* Hiển thị thông báo phù hợp với ngữ cảnh hệ thống
 
-### 8.6 Realtime update
+### Realtime update
 
-- Khi có bid mới, các client đang xem phiên được cập nhật dữ liệu
-- Cập nhật giá hiện tại, người dẫn đầu và lịch sử bid
-- Không cần refresh thủ công liên tục
+* Khi có bid mới, các client đang xem cùng phiên đấu giá được cập nhật dữ liệu
+* Cập nhật giá hiện tại, người dẫn đầu và lịch sử bid
+* Không cần refresh thủ công liên tục
 
-### 8.7 Concurrent bidding
+### Concurrent bidding
 
-- Hệ thống xử lý nhiều bidder đặt giá gần như cùng lúc
-- Tránh lost update
-- Tránh rollback giá
-- Tránh trường hợp hai người cùng thắng
-- Có unit test kiểm tra tình huống concurrent bidding
+* Xử lý nhiều bidder đặt giá gần như cùng lúc
+* Tránh lost update
+* Tránh rollback giá
+* Tránh trường hợp hai người cùng thắng
+* Đảm bảo dữ liệu phiên đấu giá nhất quán sau mỗi lượt đặt giá hợp lệ
 
-### 8.8 Chức năng nâng cao
+### Auto-Bidding
 
-- Auto-Bidding: người dùng thiết lập giá tối đa và bước giá
-- Anti-sniping: tự động gia hạn phiên nếu có bid ở những giây cuối
-- Bid History Visualization: hiển thị biểu đồ lịch sử giá đấu theo thời gian
+* Người dùng có thể thiết lập giá tối đa
+* Người dùng có thể thiết lập bước giá
+* Hệ thống tự động đặt giá thay người dùng khi có bid mới từ đối thủ
+* Không đặt vượt quá giá tối đa mà người dùng đã cấu hình
 
-## 9. Kiến trúc và thiết kế
+### Anti-sniping
 
-Hệ thống được xây dựng theo kiến trúc Client-Server.
+* Nếu có bid mới trong những giây cuối của phiên đấu giá, hệ thống tự động gia hạn thời gian kết thúc
+* Thời gian kết thúc mới được cập nhật lại cho các client đang theo dõi phiên
 
-### Client
+### Bid History Visualization
 
-Client sử dụng JavaFX, FXML và CSS để xây dựng giao diện người dùng. Phía client được tổ chức theo mô hình MVC:
+* Hiển thị lịch sử các lượt đặt giá
+* Hiển thị biểu đồ đường thể hiện sự thay đổi giá theo thời gian
+* Biểu đồ được cập nhật khi có bid mới
 
-- View: các file FXML và CSS
-- Controller: xử lý sự kiện giao diện
-- Service: gửi yêu cầu tới server và nhận phản hồi
+### Ví điện tử
 
-### Server
+* Người dùng có thể nạp tiền vào tài khoản
+* Hệ thống kiểm tra số dư trước khi đặt giá
+* Khóa tiền của người đang dẫn đầu phiên đấu giá
+* Mở khóa tiền khi người dùng bị trả giá cao hơn
+* Hỗ trợ xử lý thanh toán sau khi kết thúc phiên
 
-Server chịu trách nhiệm xử lý nghiệp vụ chính, quản lý dữ liệu và đảm bảo tính nhất quán của phiên đấu giá.
+### Admin
 
-Server được tổ chức theo hướng:
+* Admin có thể quản lý hệ thống
+* Admin có thể theo dõi hoặc can thiệp vào phiên đấu giá khi cần
+* Hỗ trợ hủy phiên đấu giá trong trường hợp phù hợp
 
-- Controller: nhận và phân phối request
-- Service/Manager: xử lý logic nghiệp vụ
-- DAO/Database: truy cập và lưu trữ dữ liệu
+### Unit Test và CI/CD
 
-Chỉ server trực tiếp làm việc với database. Client không truy cập database trực tiếp.
+* Có unit test cho các logic quan trọng
+* Có test cho logic đấu giá và concurrent bidding
+* Có cấu hình GitHub Actions để build và chạy test tự động
 
-## 10. OOP và Design Pattern
+## 9. Link báo cáo PDF và video demo
 
-Hệ thống áp dụng các nguyên tắc lập trình hướng đối tượng:
-
-- Encapsulation: đóng gói dữ liệu trong các class model/entity
-- Inheritance: phân cấp người dùng và sản phẩm
-- Polymorphism: xử lý hành vi khác nhau theo từng loại đối tượng
-- Abstraction: tách các hành vi chung thông qua class/interface
-
-Các design pattern đã áp dụng:
-
-- Singleton: quản lý các manager hoặc service dùng chung
-- Factory Method: tạo đối tượng theo loại sản phẩm hoặc vai trò
-- Observer: cập nhật realtime khi có bid mới
-- Strategy/Command: hỗ trợ xử lý các dạng nghiệp vụ đấu giá
-
-## 11. Unit Test
-
-Project có unit test cho các logic quan trọng, bao gồm:
-
-- AuctionManagerTest
-- AuctionServiceTest
-- BiddingServiceTest
-- ConcurrentBiddingTest
-
-Kết quả build server gần nhất:
-
-```text
-Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
-BUILD SUCCESS
-```
-
-## 12. CI/CD
-
-Project đã cấu hình GitHub Actions trong thư mục:
-
-```text
-.github/workflows/
-```
-
-Workflow Java CI tự động chạy khi push code lên repository. Các bước chính:
-
-- Checkout source code
-- Thiết lập JDK 21
-- Build project bằng Maven
-- Chạy test tự động
-
-Run mới nhất trên GitHub Actions đã pass thành công.
-
-## 13. Link báo cáo PDF và video demo
-
-- Báo cáo PDF: cập nhật sau
-- Video demo: cập nhật sau
-
-## 14. Thành viên nhóm
-
-| STT | Họ tên | Mã sinh viên | Công việc chính |
-|-----|--------|--------------|-----------------|
-| 1 | Đỗ Hồng Đăng | 25023212 | ... |
-| 2 | Vũ Anh | 25023166 | ... |
-| 3 | Nguyễn Như Mai | 25023313 | ... |
-| 4 | Lê Quỳnh Chi | 25023182 | ... |
+* [Báo cáo PDF](https://drive.google.com/file/d/1h_8jZ-m55v-6oUDhinYpcxi3jOqeBLk2/view?usp=sharing)
+* [Video demo](https://drive.google.com/file/d/1qu9iBLYaOIfkx__IRQUb23h-m3LrnVIW/view?usp=sharing)
